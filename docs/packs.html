@@ -25,6 +25,12 @@
   <div class="page-title">
     <h1>Packs</h1>
     <p class="muted">Every pack in the repository. Click one for pictures, details and the download.</p>
+    <div class="search">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="search" data-pack-search placeholder="Search packs: agency, train, city…" aria-label="Search packs" autocomplete="off">
+      <kbd>/</kbd>
+    </div>
+    <p class="muted small" data-pack-count aria-live="polite"></p>
   </div>
   <div class="grid" data-pack-grid><p class="loading">Loading packs…</p></div>
 </main>
