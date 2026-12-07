@@ -12,13 +12,6 @@ Every pack is a ready-to-use `.zip`. Download it, drop it in your `resourcepacks
 >
 > **非官方粉丝作品**，与任何铁路或交通公司无关。所有包免费提供，禁止收费。
 
-## Packs
-
-| Pack | Agency | Vehicles | MTR version | Download |
-|------|--------|----------|-------------|----------|
-| GO Train | GO Transit (Toronto) | MP54AC & F59PH locomotives, BiLevel coaches, new & classic cab cars | 4.0.5, Fabric 1.20.4 | [go-train-pack.zip](packs/go-train-pack.zip) |
-| TTC Subway | Toronto Transit Commission | Toronto Rocket (cab car + intermediate car) | 4.0.5, Fabric 1.20.4 | [ttc-subway-pack.zip](packs/ttc-subway-pack.zip) |
-
 ## How to install
 
 1. Install MTR 4.0.5 or up
