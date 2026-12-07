@@ -4,6 +4,8 @@ A community collection of **North American train add-on packs** for the
 [Minecraft Transit Railway (MTR)](https://modrinth.com/mod/minecraft-transit-railway) mod.
 Every pack is a ready-to-use `.zip` that you drop in your `resourcepacks` folder.
 
+**🌐 Website: [tonyd365.github.io/American-MTR-Resourcepacks](https://tonyd365.github.io/American-MTR-Resourcepacks/)**: browse every pack with pictures and download it in one click.
+
 北美列车 MTR 追加包合集。每个包都是现成的 zip，下载后放进 `resourcepacks` 文件夹即可使用。
 
 > **Unofficial fan work.** These packs are not affiliated with, endorsed by, or connected to
@@ -14,8 +16,8 @@ Every pack is a ready-to-use `.zip` that you drop in your `resourcepacks` folder
 
 ## Packs
 
-Each pack has its own folder in [`packs/`](packs), with the zip, preview pictures and a page
-describing the trains.
+Each pack has its own folder in [`packs/`](packs), with the zip, a thumbnail, preview pictures and
+a page describing the trains. The [website](https://tonyd365.github.io/American-MTR-Resourcepacks/) lists them automatically.
 
 | Pack | Agency | Trains | Folder |
 |------|--------|--------|--------|
@@ -25,8 +27,9 @@ describing the trains.
 ## How to download and install
 
 1. Install **MTR 4.0.5 or newer**.
-2. Open the pack's folder from the table above and click the `.zip` file.
-3. Click the **Download raw file** button (⬇) at the top right of the file view.
+2. Open the pack on the [website](https://tonyd365.github.io/American-MTR-Resourcepacks/) and press **Download**. Or, on GitHub, open the pack's
+   folder from the table above and click the `.zip` file.
+3. On GitHub, click the **Download raw file** button (⬇) at the top right of the file view.
    Do **not** unzip the file.
    Alternatively, use **Code → Download ZIP** on the main page to get every pack at once. Then unzip
    that download, and take the individual pack zips out of its `packs/` folders.

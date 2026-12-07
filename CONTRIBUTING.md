@@ -11,12 +11,19 @@ each in its own folder with preview pictures and a page describing it.
 
    ```
    packs/amtrak-acela/
-   ├── amtrak-acela-pack.zip   the resource pack itself
+   ├── amtrak-acela-pack.zip   the resource pack itself (exactly one zip per folder)
+   ├── thumbnail.png           the cover picture for the website (required)
    ├── README.md               a page describing the pack (template below)
-   └── preview-*.png           at least one picture: in-game screenshots or renders
+   └── preview-*.png           more pictures: in-game screenshots or renders
    ```
 
-   Keep pictures reasonably small: PNG or JPG, under about 1 MB each.
+   - **thumbnail.png** is the pack's card on the [website](https://tonyd365.github.io/American-MTR-Resourcepacks/) and the big picture at the top of
+     its page. Use a **16:9** picture, e.g. 1280 × 720, showing the train from the front corner.
+     It can also be `thumbnail.jpg` or `thumbnail.webp`.
+   - The website shows your `README.md` as the pack's page. Its **first heading** becomes the title,
+     and its **first paragraph** becomes the short description on the card, so keep that paragraph
+     to one or two sentences.
+   - Keep pictures reasonably small: PNG or JPG, under about 1 MB each.
 3. Add one row for it to the **Packs** table in the main `README.md`, linking to your folder.
 4. Open a **pull request** that says:
    - which trains are included, and which agency and era they come from;
@@ -89,7 +96,7 @@ as official.
 
 A maintainer checks the following, then tries the pack:
 - the zip opens and contains valid MTR files;
-- the folder has its page and pictures.
+- the folder has its thumbnail, page and pictures, and they look right on the website.
 Small fixes may be requested before merging. Please be patient: this is a hobby project.
 
 ## Requesting a train
