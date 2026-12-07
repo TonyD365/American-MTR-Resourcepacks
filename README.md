@@ -22,7 +22,7 @@ a page describing the trains. The [website](https://tonyd365.github.io/American-
 | Pack | Agency | Trains | Folder |
 |------|--------|--------|--------|
 | GO Train | GO Transit (Toronto) | MP54AC & F59PH locomotives, BiLevel coaches, new & classic cab cars | [packs/go-transit](packs/go-transit) |
-| TTC Subway | Toronto Transit Commission | Toronto Rocket subway | [packs/ttc-subway](packs/ttc-subway) |
+| TTC Subway & Streetcar | Toronto Transit Commission | Toronto Rocket and T1 subway trains, Flexity Outlook streetcar | [packs/ttc-subway](packs/ttc-subway) |
 
 ## How to download and install
 
