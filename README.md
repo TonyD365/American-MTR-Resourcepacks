@@ -1,2 +1,49 @@
-# American-MTR-Resourcepacks
-North American train add-on packs for the Minecraft Transit Railway (MTR) mod — GO Transit, TTC and more. Free, unofficial fan work, open to community contributions.
+# American MTR Resourcepacks
+
+A community collection of **North American train add-on packs** for the
+[Minecraft Transit Railway (MTR)](https://modrinth.com/mod/minecraft-transit-railway) mod.
+Every pack is a ready-to-use `.zip`. Download it, drop it in your `resourcepacks` folder, and you're done.
+
+北美列车 MTR 追加包合集。每个包都是现成的 zip，下载后放进 `resourcepacks` 文件夹即可使用。
+
+> **Unofficial fan work.** These packs are not affiliated with, endorsed by, or connected to
+> GO Transit, Metrolinx, the TTC, or any other railway or transit agency. All names and logos
+> belong to their owners. Packs are free and must stay free.
+>
+> **非官方粉丝作品**，与任何铁路或交通公司无关。所有包免费提供，禁止收费。
+
+## Packs
+
+| Pack | Agency | Vehicles | MTR version | Download |
+|------|--------|----------|-------------|----------|
+| GO Train | GO Transit (Toronto) | MP54AC & F59PH locomotives, BiLevel coaches, new & classic cab cars | 4.0.5, Fabric 1.20.4 | [go-train-pack.zip](packs/go-train-pack.zip) |
+| TTC Subway | Toronto Transit Commission | Toronto Rocket (cab car + intermediate car) | 4.0.5, Fabric 1.20.4 | [ttc-subway-pack.zip](packs/ttc-subway-pack.zip) |
+
+## How to install
+
+1. Install MTR 4.0.5 for Fabric 1.20.4.
+2. Download a pack's `.zip` from the `packs/` folder. Do **not** unzip it.
+3. Put the zip in `.minecraft/resourcepacks/`.
+4. In game: **Options → Resource Packs**, enable the pack, then press **F3 + T** to reload.
+5. The new vehicles appear in MTR's vehicle list when you set up a depot.
+
+## Contributing
+
+New trains are welcome: Amtrak, VIA Rail, Metra, NJ Transit, SEPTA, MBTA, LIRR, Metro-North, and more.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Can't make a pack yourself? Open an issue and request one.
+
+## Credits
+
+- **GO Train pack:** the engine, bell, rolling and brake sounds come from
+  ["GO Train arrives at Guildwood GO Station"](https://freesound.org/people/PascalHD/sounds/816024/)
+  by **PascalHD**, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  They were cut, filtered and looped.
+- Each pack's own `CREDITS.txt` lists any further sources.
+- Contributors are credited in the pack they made and in this table.
+
+## License
+
+All packs are released under **CC BY-NC-SA 4.0**. You may share and modify them, but you must
+give credit, may not use them commercially, and must share changes under the same license.
+See [LICENSE](LICENSE). Third-party material inside a pack keeps its own license, listed in
+that pack's `CREDITS.txt`.
