@@ -1,33 +1,47 @@
-# TTC Subway – Toronto Rocket
+# TTC Subway & Streetcar
 
-The Toronto Transit Commission's **Toronto Rocket**, the stainless steel subway train on
-Line 1 Yonge–University and Line 4 Sheppard.
+The Toronto Transit Commission's trains: the **Toronto Rocket** and **T1** subway trains, and the
+**Flexity Outlook** streetcar.
 
 **Download:** [ttc-subway-pack.zip](ttc-subway-pack.zip). On that page, click the **Download raw file** button (⬇).
 
 **Works with:** MTR 4.0.5 or newer
 
-![Side view: 6-car train, cab car, intermediate car and open doors](preview-side.png)
+![Toronto Rocket: 6-car train, cab car, intermediate car and open doors](preview-side.png)
 
 ## Vehicles
 
 | In MTR's vehicle list | What it is |
 |---|---|
-| TTC Toronto Rocket Cab Car (Front) | Leading car with the driving cab |
-| TTC Toronto Rocket Intermediate Car | Middle car, repeat as many as you need |
-| TTC Toronto Rocket Cab Car (Rear) | Trailing car with the driving cab |
+| TTC Toronto Rocket Cab Car (Front) | Toronto Rocket leading car, with the driving cab |
+| TTC Toronto Rocket Intermediate Car | Toronto Rocket middle car |
+| TTC Toronto Rocket Cab Car (Rear) | Toronto Rocket trailing car, with the driving cab |
+| TTC T1 Car (Cab Leading) | T1 car with its cab at the front |
+| TTC T1 Car (Cab Trailing) | T1 car with its cab at the back |
+| TTC Flexity Outlook Streetcar 1: Cab Module | Streetcar front section, with the driving cab |
+| TTC Flexity Outlook Streetcar 2/4: Door Module | Streetcar section with a door, used twice |
+| TTC Flexity Outlook Streetcar 3: Centre Module | Streetcar middle section |
+| TTC Flexity Outlook Streetcar 5: Rear Module | Streetcar back section, with the rear cab |
 
-A real Line 1 train is 6 cars: **Cab Car (Front) + 4 × Intermediate Car + Cab Car (Rear)**.
-On Line 4, use 4 cars.
+How to put them together:
 
-![Front end, gangway connection and rear](preview-front.png)
+- **Toronto Rocket (Line 1 Yonge–University):** Cab Car (Front) + 4 × Intermediate Car + Cab Car (Rear).
+  On Line 4 Sheppard, use 4 cars: Cab Car (Front) + 2 × Intermediate Car + Cab Car (Rear).
+- **T1 (Line 2 Bloor–Danforth):** T1 cars run in married pairs, Cab Leading + Cab Trailing.
+  A full train is 3 pairs, 6 cars:
+  Cab Leading + Cab Trailing + Cab Leading + Cab Trailing + Cab Leading + Cab Trailing.
+- **Flexity Outlook streetcar:** the five modules in order, 1 + 2/4 + 3 + 2/4 + 5:
+  Cab Module + Door Module + Centre Module + Door Module + Rear Module.
 
-## Features
+![Toronto Rocket front end, gangway connection and rear](preview-front.png)
 
-- **Open gangways:** you can walk the whole length of the train from car to car.
+## Toronto Rocket
+
+The stainless steel train on Line 1 and Line 4, with open gangways along the whole train.
+
 - **Interior:**
   - Red patterned seats.
-  - Red grab poles and stanchions.
+  - Red grab poles.
   - Speckled grey flooring with priority seating areas.
   - Wall maps and ads.
 - **Displays:**
@@ -35,12 +49,33 @@ On Line 4, use 4 cars.
   - Lit strip maps above the doors.
   - "Exit this side" arrows on the ceiling signs.
 - **Driving cabs:** both ends have a cab you can sit in.
-- **Sounds:**
-  - Electric motor and running sounds borrowed from MTR's built-in Aventra set.
-  - A door-closing chime.
-- **Lights:** headlights and red tail lights switch with the direction of travel.
 
-![Inside: saloon, seats, doors, gangway and driving cab](preview-inside.png)
+![Toronto Rocket inside: saloon, seats, doors, gangway and driving cab](preview-inside.png)
+
+## T1
+
+The stainless steel train on Line 2, built in married pairs. You walk between the two cars of
+a pair, but not between pairs.
+
+![T1: 6-car train, married pair, single car and open doors](preview-t1-side.png)
+![T1 front end](preview-t1-front.png)
+![T1 inside](preview-t1-inside.png)
+
+## Flexity Outlook streetcar
+
+Toronto's red low-floor streetcar, made of five modules you can walk through end to end.
+Like the real streetcar, its doors are on the right-hand side only.
+
+![Flexity Outlook: both sides and open doors](preview-flexity-side.png)
+![Flexity Outlook front end](preview-flexity-front.png)
+![Flexity Outlook inside](preview-flexity-inside.png)
+
+## Sounds
+
+- **Toronto Rocket:** motor and running sounds borrowed from MTR's built-in Aventra set.
+- **T1:** sounds borrowed from MTR's built-in London Underground 1995 set.
+- **Flexity Outlook:** sounds borrowed from MTR's built-in light rail set.
+- **Door chimes:** a closing chime for the subway and another for the streetcar.
 
 The preview pictures are rendered outside the game, so lighting in game will look a little different.
 
