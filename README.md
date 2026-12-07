@@ -2,7 +2,7 @@
 
 A community collection of **North American train add-on packs** for the
 [Minecraft Transit Railway (MTR)](https://modrinth.com/mod/minecraft-transit-railway) mod.
-Every pack is a ready-to-use `.zip`. Download it, drop it in your `resourcepacks` folder, and you're done.
+Every pack is a ready-to-use `.zip` that you drop in your `resourcepacks` folder.
 
 北美列车 MTR 追加包合集。每个包都是现成的 zip，下载后放进 `resourcepacks` 文件夹即可使用。
 
@@ -12,13 +12,27 @@ Every pack is a ready-to-use `.zip`. Download it, drop it in your `resourcepacks
 >
 > **非官方粉丝作品**，与任何铁路或交通公司无关。所有包免费提供，禁止收费。
 
-## How to install
+## Packs
 
-1. Install MTR 4.0.5 or up
-2. Download a pack's `.zip` from the `packs/` folder. Do **not** unzip it.
-3. Put the zip in `.minecraft/resourcepacks/`.
-4. In game: **Options → Resource Packs**, enable the pack, then press **F3 + T** to reload.
-5. The new vehicles appear in MTR's vehicle list when you set up a depot.
+Each pack has its own folder in [`packs/`](packs), with the zip, preview pictures and a page
+describing the trains.
+
+| Pack | Agency | Trains | Folder |
+|------|--------|--------|--------|
+| GO Train | GO Transit (Toronto) | MP54AC & F59PH locomotives, BiLevel coaches, new & classic cab cars | [packs/go-transit](packs/go-transit) |
+| TTC Subway | Toronto Transit Commission | Toronto Rocket subway | [packs/ttc-subway](packs/ttc-subway) |
+
+## How to download and install
+
+1. Install **MTR 4.0.5 or newer**.
+2. Open the pack's folder from the table above and click the `.zip` file.
+3. Click the **Download raw file** button (⬇) at the top right of the file view.
+   Do **not** unzip the file.
+   Alternatively, use **Code → Download ZIP** on the main page to get every pack at once. Then unzip
+   that download, and take the individual pack zips out of its `packs/` folders.
+4. Put the pack zip in `.minecraft/resourcepacks/`.
+5. In game: **Options → Resource Packs**, enable the pack, then press **F3 + T** to reload.
+6. The new vehicles appear in MTR's vehicle list when you set up a depot.
 
 ## Contributing
 
@@ -32,7 +46,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Can't make a pack yourself? Open an issu
   by **PascalHD**, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
   They were cut, filtered and looped.
 - Each pack's own `CREDITS.txt` lists any further sources.
-- Contributors are credited in the pack they made and in this table.
+- Contributors are credited on their pack's page.
 
 ## License
 

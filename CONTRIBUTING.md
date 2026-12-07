@@ -1,19 +1,66 @@
 # Contributing
 
-Thanks for helping build the collection! This repository only stores finished packs as `.zip` files.
+Thanks for helping build the collection! This repository stores finished packs as `.zip` files,
+each in its own folder with preview pictures and a page describing it.
 
 ## Adding a pack
 
 1. **Fork** this repository.
-2. Add your pack as a single zip in `packs/`, named in lowercase with dashes, e.g.
-   `packs/amtrak-acela-pack.zip`.
-3. Add one row for it to the **Packs** table in `README.md`.
+2. Create a folder for your pack in `packs/`, named in lowercase with dashes after the agency and
+   train, e.g. `packs/amtrak-acela/`. Put in it:
+
+   ```
+   packs/amtrak-acela/
+   ├── amtrak-acela-pack.zip   the resource pack itself
+   ├── README.md               a page describing the pack (template below)
+   └── preview-*.png           at least one picture: in-game screenshots or renders
+   ```
+
+   Keep pictures reasonably small: PNG or JPG, under about 1 MB each.
+3. Add one row for it to the **Packs** table in the main `README.md`, linking to your folder.
 4. Open a **pull request** that says:
    - which trains are included, and which agency and era they come from;
-   - which MTR, Minecraft and loader versions you tested on;
-   - one or two in-game screenshots.
+   - which MTR version you tested on.
 
-To update an existing pack, replace its zip and describe what changed.
+To update an existing pack, replace the zip in its folder, update its page and pictures if needed,
+and describe what changed in the pull request.
+
+### Pack page template
+
+Copy this into your folder's `README.md` and fill it in:
+
+```markdown
+# <Agency> <Train>
+
+One or two sentences: which trains these are and where they run.
+
+**Download:** [<file>.zip](<file>.zip). On that page, click the **Download raw file** button (⬇).
+
+**Works with:** MTR <version> or newer
+
+![Main picture](preview-main.png)
+
+## Vehicles
+
+| In MTR's vehicle list | What it is |
+|---|---|
+| <vehicle name> | <short description> |
+
+How to put them together into a typical train.
+
+## Features
+
+- What is modelled: interior, cab, displays, sounds, lights.
+
+![More pictures](preview-inside.png)
+
+## Credits
+
+- Models, textures and pack: <your name>
+- Any third-party material, with its author, link and license.
+
+Unofficial fan work, not affiliated with <agency>.
+```
 
 ## Requirements
 
@@ -40,7 +87,9 @@ as official.
 
 ## Review
 
-A maintainer checks that the zip opens and contains valid MTR files, then tries the pack.
+A maintainer checks the following, then tries the pack:
+- the zip opens and contains valid MTR files;
+- the folder has its page and pictures.
 Small fixes may be requested before merging. Please be patient: this is a hobby project.
 
 ## Requesting a train
