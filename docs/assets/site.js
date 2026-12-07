@@ -98,13 +98,70 @@ async function packCard(pack) {
   body.append(titleNode, summaryNode, meta);
   const thumbSlot = el("div", { class: "card-thumb" }, thumbnailImage(pack, pack.id, "thumb"));
   card.append(thumbSlot, body);
-  readPack(pack).then(({ title, summary }) => {
+  card.dataset.search = searchText(pack.id, pack.zip.name);
+  card.ready = readPack(pack).then(({ title, summary, markdown }) => {
     titleNode.textContent = title;
     summaryNode.textContent = summary;
     const img = thumbSlot.querySelector("img");
     if (img) img.alt = title;
+    // the whole pack page is searchable, so "F59PH" or "streetcar" finds the pack that has it
+    card.dataset.search = searchText(pack.id, pack.zip.name, title, markdown);
   });
   return card;
+}
+
+/** Lower case, accents and markdown symbols removed, so a search ignores them. */
+function searchText(...parts) {
+  return parts.join(" ").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[#*_`|>\[\]()!-]+/g, " ")
+    .toLowerCase().replace(/\s+/g, " ");
+}
+
+/** Show the cards containing every word typed, in any order. */
+function filterCards(grid, input, count) {
+  const words = searchText(input.value).trim().split(" ").filter(Boolean);
+  let shown = 0;
+  for (const card of grid.querySelectorAll(".card")) {
+    const match = words.every((word) => card.dataset.search.includes(word));
+    card.hidden = !match;
+    if (match) shown++;
+  }
+  const total = grid.querySelectorAll(".card").length;
+  count.textContent = words.length ? `${shown} of ${total} packs` : `${total} pack${total === 1 ? "" : "s"}`;
+  let empty = grid.querySelector(".no-match");
+  if (!shown && words.length) {
+    if (!empty) {
+      empty = el("p", { class: "no-match muted" });
+      grid.append(empty);
+    }
+    empty.textContent = `No packs match "${input.value.trim()}". Try an agency, a train or a city.`;
+  } else if (empty) {
+    empty.remove();
+  }
+}
+
+function setUpSearch(grid) {
+  const input = document.querySelector("[data-pack-search]");
+  if (!input) return;
+  const count = document.querySelector("[data-pack-count]");
+  const params = new URLSearchParams(location.search);
+  input.value = params.get("q") || "";
+  const update = () => {
+    filterCards(grid, input, count);
+    const url = new URL(location.href);
+    if (input.value.trim()) url.searchParams.set("q", input.value.trim());
+    else url.searchParams.delete("q");
+    history.replaceState(null, "", url);
+  };
+  input.addEventListener("input", update);
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") { input.value = ""; update(); }
+  });
+  document.addEventListener("keydown", (event) => { // "/" jumps to the search box
+    if (event.key === "/" && document.activeElement !== input) { event.preventDefault(); input.focus(); }
+  });
+  update();
+  // pages load one by one; search again as their text arrives
+  for (const card of grid.querySelectorAll(".card")) card.ready?.then(() => filterCards(grid, input, count));
 }
 
 function showError(container, message) {
@@ -122,6 +179,7 @@ async function renderPackGrid(container, limit) {
       return;
     }
     container.replaceChildren(...(await Promise.all(packs.map(packCard))));
+    setUpSearch(container);
   } catch (error) {
     showError(container, error.message);
   }
