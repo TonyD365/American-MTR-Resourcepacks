@@ -21,7 +21,7 @@ Every pack is a ready-to-use `.zip`. Download it, drop it in your `resourcepacks
 
 ## How to install
 
-1. Install MTR 4.0.5 for Fabric 1.20.4.
+1. Install MTR 4.0.5 or up
 2. Download a pack's `.zip` from the `packs/` folder. Do **not** unzip it.
 3. Put the zip in `.minecraft/resourcepacks/`.
 4. In game: **Options → Resource Packs**, enable the pack, then press **F3 + T** to reload.
