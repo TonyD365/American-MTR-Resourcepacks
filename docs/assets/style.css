@@ -38,7 +38,7 @@ img { max-width: 100%; }
 }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
 .brand { color: #fff; text-decoration: none; font-weight: 700; letter-spacing: 0.01em; display: flex; align-items: center; gap: 10px; }
-.brand-mark { width: 28px; height: 28px; border-radius: 7px; background: var(--accent); display: grid; place-items: center; font-size: 0.8rem; }
+.brand-mark { width: 32px; height: 32px; display: block; }
 .nav { display: flex; gap: 4px; }
 .nav a {
   color: #c9d2dc;

@@ -6,24 +6,8 @@ each in its own folder with preview pictures and a page describing it.
 ## Adding a pack
 
 1. **Fork** this repository.
-2. Create a folder for your pack in `packs/`, named in lowercase with dashes after the agency and
-   train, e.g. `packs/amtrak-acela/`. Put in it:
-
-   ```
-   packs/amtrak-acela/
-   ├── amtrak-acela-pack.zip   the resource pack itself (exactly one zip per folder)
-   ├── thumbnail.png           the cover picture for the website (required)
-   ├── README.md               a page describing the pack (template below)
-   └── preview-*.png           more pictures: in-game screenshots or renders
-   ```
-
-   - **thumbnail.png** is the pack's card on the [website](https://tonyd365.github.io/American-MTR-Resourcepacks/) and the big picture at the top of
-     its page. Use a **16:9** picture, e.g. 1280 × 720, showing the train from the front corner.
-     It can also be `thumbnail.jpg` or `thumbnail.webp`.
-   - The website shows your `README.md` as the pack's page. Its **first heading** becomes the title,
-     and its **first paragraph** becomes the short description on the card, so keep that paragraph
-     to one or two sentences.
-   - Keep pictures reasonably small: PNG or JPG, under about 1 MB each.
+2. Create a folder for your pack in `packs/` that follows the **[folder format](#folder-format)** below
+   exactly. The website reads these files by name, so a pack in the wrong format won't show up.
 3. Add one row for it to the **Packs** table in the main `README.md`, linking to your folder.
 4. Open a **pull request** that says:
    - which trains are included, and which agency and era they come from;
@@ -31,6 +15,55 @@ each in its own folder with preview pictures and a page describing it.
 
 To update an existing pack, replace the zip in its folder, update its page and pictures if needed,
 and describe what changed in the pull request.
+
+## Folder format
+
+Every pack is **one folder directly inside `packs/`**, with these files directly inside it:
+
+```
+packs/
+└── <folder-name>/
+    ├── <name>.zip          required  the resource pack, exactly one zip
+    ├── thumbnail.png       required  16:9 cover picture (.png, .jpg or .webp)
+    ├── README.md           required  the pack's page
+    └── <any-name>.png      optional  more pictures used in README.md
+```
+
+A real example from this repository:
+
+```
+packs/
+└── go-transit/
+    ├── go-train-pack.zip
+    ├── thumbnail.png
+    ├── README.md
+    ├── preview-trains.png
+    └── preview-interior.png
+```
+
+### Rules
+
+| What | Rule | Example |
+|---|---|---|
+| Folder name | Lowercase letters, digits and dashes only, after the agency and train. No spaces. | `amtrak-acela`, `metra-mp36ph` |
+| Zip | **Exactly one** `.zip` in the folder, named in lowercase with dashes. `pack.mcmeta` must be at the root of the zip, not inside an extra folder. | `amtrak-acela-pack.zip` |
+| Thumbnail | Named exactly `thumbnail.png`, `thumbnail.jpg` or `thumbnail.webp`, in lowercase. A **16:9** picture, e.g. 1280 × 720, showing the train from the front corner. It becomes the pack's card on the [website](https://tonyd365.github.io/American-MTR-Resourcepacks/) and the big picture at the top of its page. | `thumbnail.png` |
+| Page | Named exactly `README.md`. Its **first `#` heading** becomes the title, and its **first paragraph** becomes the short description on the card, so keep that paragraph to one or two sentences. Use the [template](#pack-page-template) below. | `README.md` |
+| Other pictures | Any lowercase name, linked from `README.md` with a relative path such as `![Inside](preview-inside.png)`. PNG, JPG or WebP. | `preview-inside.png` |
+| Sizes | Pictures under about 1 MB each. | |
+| Subfolders | **None.** Everything sits directly in the pack's folder. | |
+
+### Common mistakes
+
+| Wrong | Why | Right |
+|---|---|---|
+| `packs/amtrak-acela-pack.zip` | The zip is not in its own folder. | `packs/amtrak-acela/amtrak-acela-pack.zip` |
+| `packs/Amtrak Acela/` | Capital letters and spaces. | `packs/amtrak-acela/` |
+| `packs/amtrak/acela/...` | The folder is nested one level too deep. | `packs/amtrak-acela/...` |
+| `packs/amtrak-acela/images/thumbnail.png` | The thumbnail is in a subfolder. | `packs/amtrak-acela/thumbnail.png` |
+| `Thumbnail.PNG`, `cover.png` | Wrong name: the website won't find it. | `thumbnail.png` |
+| `readme.txt` | The page must be Markdown named `README.md`. | `README.md` |
+| Two zips in one folder | The website can only offer one download per pack. | One pack per folder: split them into two folders. |
 
 ### Pack page template
 
