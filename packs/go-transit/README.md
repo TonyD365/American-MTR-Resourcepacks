@@ -30,14 +30,32 @@ Typical consists:
 
 ## Features
 
+- **Real size:** every car is built to the real train's width and height (BiLevel coach 3.0 m wide and
+  4.85 m tall, MP54AC 3.24 m wide), with the windows, doors and colour bands measured from photos.
+  MTR's platforms are 1 m high, so they hide the lowest part of the car, as the real low platforms would not.
 - **Interior:** both decks, the mezzanines and the vestibules are fully modelled and walkable.
   You can board through the doors, climb both stairways and walk through the gangway into the next car.
   - Blue cloth seats with vinyl headrests, carpets, heater grilles and emergency exit bars.
   - Ceilings with light diffusers.
   - Stair nosings with step lights.
   - A washroom on the lower deck.
-- **Driving cabs:** the locomotives and cab cars have driving cabs you can sit in.
-  The classic cab car has the engineer's corner cab next to the end door.
+- **Driving cabs:** the locomotives and cab cars have driving cabs you can stand in, modelled after photos
+  of MotivePower, BiLevel and EMD cabs.
+  - **MP54AC and cab car 374:** a black desk right across the cab. The engineer's side has:
+    - an angled pod with two backlit air gauges and the speed display;
+    - the reverser, the throttle quadrant and the automatic and independent brake valves on the ledge;
+    - a display screen and a switch panel.
+  - **F59PH:** an AAR control stand beside the engineer with the throttle, dynamic brake and reverser, and
+    a backlit gauge panel.
+  - **Every cab:**
+    - a conductor's side with a radio and an emergency brake valve;
+    - a handset on the wall;
+    - an overhead lamp panel, sun visors on rails and wiper motors;
+    - high-back seats on pedestals;
+    - a back wall with the engine room door, electrical cabinet and a fire extinguisher (the locomotives).
+  - **Door indicators:** two green lamps, L and R, light up while the doors on that side are open.
+  - **Classic cab car:** the engineer's corner cab next to the end door has its own desk, gauges, controller,
+    overhead panel, phone and seat. The cab door has a window, so you can see in from the mezzanine.
 - **Next-station displays:** scrolling orange LED signs on both decks, in the vestibules and on the mezzanines.
 - **Sounds:** recorded from a real GO train.
   - The diesel engine, bell, rolling noise and brake squeal are taken from a recording of a GO train.
@@ -49,6 +67,7 @@ Typical consists:
 ![The classic train](preview-classic.png)
 ![Upper and lower deck](preview-interior.png)
 ![Riding along: decks, stairs, mezzanine and driving cabs](preview-inside.png)
+![The four driving cabs: MP54AC, cab car 374, F59PH and the classic corner cab](preview-cabs.png)
 ![Next-station displays](preview-signs.png)
 
 The preview pictures are rendered outside the game, so lighting in game will look a little different.
