@@ -25,7 +25,7 @@ packs/
 └── <folder-name>/
     ├── <name>.zip          required  the resource pack, exactly one zip
     ├── thumbnail.png       required  16:9 cover picture (.png, .jpg or .webp)
-    ├── README.md           required  the pack's page
+    ├── README.md           required  the pack's page, starting with its metadata block
     └── <any-name>.png      optional  more pictures used in README.md
 ```
 
@@ -48,10 +48,43 @@ packs/
 | Folder name | Lowercase letters, digits and dashes only, after the agency and train. No spaces. | `amtrak-acela`, `metra-mp36ph` |
 | Zip | **Exactly one** `.zip` in the folder, named in lowercase with dashes. `pack.mcmeta` must be at the root of the zip, not inside an extra folder. | `amtrak-acela-pack.zip` |
 | Thumbnail | Named exactly `thumbnail.png`, `thumbnail.jpg` or `thumbnail.webp`, in lowercase. A **16:9** picture, e.g. 1280 × 720, showing the train from the front corner. It becomes the pack's card on the [website](https://tonyd365.github.io/World-MTR-Resourcepacks/) and the big picture at the top of its page. | `thumbnail.png` |
-| Page | Named exactly `README.md`. Its **first `#` heading** becomes the title, and its **first paragraph** becomes the short description on the card, so keep that paragraph to one or two sentences. Use the [template](#pack-page-template) below. | `README.md` |
+| Page | Named exactly `README.md`. It starts with the **[metadata block](#metadata)**. Its **first `#` heading** becomes the title, and its **first paragraph** becomes the short description on the card, so keep that paragraph to one or two sentences. Use the [template](#pack-page-template) below. | `README.md` |
 | Other pictures | Any lowercase name, linked from `README.md` with a relative path such as `![Inside](preview-inside.png)`. PNG, JPG or WebP. | `preview-inside.png` |
 | Sizes | Pictures under about 1 MB each. | |
 | Subfolders | **None.** Everything sits directly in the pack's folder. | |
+
+### Metadata
+
+Every `README.md` starts with a metadata block between two `---` lines. The website uses it for the
+pack's version, author, filters and compatibility box. GitHub shows it as a small table at the top of the page.
+
+```yaml
+---
+name: Amtrak Acela
+author: "@your-github-name"
+version: 1.0.0
+country: United States
+city: Boston – Washington
+agency: Amtrak
+tags: [High-speed rail, Intercity]
+minecraft: [1.21.4]
+mtr: 4.0.5
+license: CC BY-NC-SA 4.0
+---
+```
+
+| Field | Required | What it is |
+|---|---|---|
+| `name` | yes | The pack's name, shown as its title. |
+| `author` | yes | Who made it. `"@name"` links to a GitHub profile; keep the quotes. Several authors: `[ "@one", "@two" ]`. |
+| `version` | yes | The pack's version, e.g. `1.0.0`. Raise it whenever you update the zip: the last number for fixes, the middle one for new features. |
+| `country` | yes | Country the trains run in, in English, e.g. `Canada`, `Japan`. Used by the country filter. |
+| `city` | no | City or region. |
+| `agency` | yes | Railway or transit agency. |
+| `tags` | yes | One or more of: `Commuter rail`, `Subway`, `Streetcar`, `Light rail`, `Intercity`, `High-speed rail`, `Locomotives`, `Freight`, `Bilevel`. Ask in your pull request if you need a new one. |
+| `minecraft` | yes | Minecraft versions you tested on. |
+| `mtr` | yes | Lowest MTR version it works with. |
+| `license` | no | Leave as `CC BY-NC-SA 4.0`. |
 
 ### Common mistakes
 
@@ -63,6 +96,7 @@ packs/
 | `packs/amtrak-acela/images/thumbnail.png` | The thumbnail is in a subfolder. | `packs/amtrak-acela/thumbnail.png` |
 | `Thumbnail.PNG`, `cover.png` | Wrong name: the website won't find it. | `thumbnail.png` |
 | `readme.txt` | The page must be Markdown named `README.md`. | `README.md` |
+| README without the `---` block | The pack shows up without author, version or filters. | Start `README.md` with the [metadata block](#metadata). |
 | Two zips in one folder | The website can only offer one download per pack. | One pack per folder: split them into two folders. |
 
 ### Pack page template
@@ -70,6 +104,17 @@ packs/
 Copy this into your folder's `README.md` and fill it in:
 
 ```markdown
+---
+name: <Agency> <Train>
+author: "@<your-github-name>"
+version: 1.0.0
+country: <Country>
+agency: <Agency>
+tags: [<Tag>]
+minecraft: [<version>]
+mtr: <version>
+---
+
 # <Agency> <Train>
 
 One or two sentences: which trains these are and where they run.

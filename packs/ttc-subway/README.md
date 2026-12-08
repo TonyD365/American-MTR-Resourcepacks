@@ -1,3 +1,16 @@
+---
+name: TTC Subway & Streetcar
+author: "@TonyD365"
+version: 1.0.0
+country: Canada
+city: Toronto
+agency: Toronto Transit Commission
+tags: [Subway, Streetcar]
+minecraft: [1.21.4]
+mtr: 4.0.5
+license: CC BY-NC-SA 4.0
+---
+
 # TTC Subway & Streetcar
 
 The Toronto Transit Commission's trains: the **Toronto Rocket** and **T1** subway trains, and the
