@@ -38,7 +38,7 @@ The number is the platform shown in the top bar ("Platform | Quai 2"). Turn or s
 
 ## Features
 
-- Grey weatherproof housing with side cheeks and a rain hood, after the screens on GO platforms.
+- Deep grey weatherproof housing with a thin light frame, a stepped rain hood and the small sensor under the screen, after the screens on GO platforms.
 - The screen as it looks in a photo of the real display: train icon, platform and accessibility symbol,
   the GO logo and clock, the next train (15:41 **LW** Lakeshore West to West Harbour) with its stops,
   "Arrived / Arrivé", "12 Coaches | Voitures" and a bilingual service notice at the bottom.
