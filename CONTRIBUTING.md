@@ -76,7 +76,7 @@ license: CC BY-NC-SA 4.0
 | Field | Required | What it is |
 |---|---|---|
 | `name` | yes | The pack's name, shown as its title. |
-| `author` | yes | Who made it. `"@name"` links to a GitHub profile; keep the quotes. Several authors: `[ "@one", "@two" ]`. |
+| `author` | yes | Who made it: **a GitHub account**, written `"@username"` with the quotes. The website shows its name and picture and links to it. Several authors: `["@one", "@two"]`. A plain name that is not a GitHub account is not accepted. |
 | `version` | yes | The pack's version, e.g. `1.0.0`. Raise it whenever you update the zip: the last number for fixes, the middle one for new features. |
 | `country` | yes | Country the trains run in, in English, e.g. `Canada`, `Japan`. Used by the country filter. |
 | `city` | no | City or region. |
@@ -97,6 +97,7 @@ license: CC BY-NC-SA 4.0
 | `Thumbnail.PNG`, `cover.png` | Wrong name: the website won't find it. | `thumbnail.png` |
 | `readme.txt` | The page must be Markdown named `README.md`. | `README.md` |
 | README without the `---` block | The pack shows up without author, version or filters. | Start `README.md` with the [metadata block](#metadata). |
+| `author: Tony` | Not a GitHub account. | `author: "@your-github-name"` |
 | Two zips in one folder | The website can only offer one download per pack. | One pack per folder: split them into two folders. |
 
 ### Pack page template
@@ -172,7 +173,11 @@ as official.
 
 ## Review
 
-A maintainer checks the following, then tries the pack:
+An automatic check runs on every pull request. It fails if a pack folder breaks the
+[folder format](#folder-format), if the metadata block is missing a field, or if an `author` is not a
+GitHub account. You can run it yourself with `python3 .github/scripts/check_packs.py`.
+
+Then a maintainer checks the following and tries the pack:
 - the zip opens and contains valid MTR files;
 - the folder has its thumbnail, page and pictures, and they look right on the website.
 Small fixes may be requested before merging. Please be patient: this is a hobby project.

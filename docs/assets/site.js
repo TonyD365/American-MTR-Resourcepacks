@@ -213,7 +213,8 @@ function loadPack(pack) {
       summary,
       body,
       images,
-      author: asList(data.author || data.authors),
+      // authors are GitHub accounts, written "@name"
+      author: asList(data.author || data.authors).map((a) => a.replace(/^@/, "")).filter((a) => /^[A-Za-z0-9-]+$/.test(a)),
       version: data.version || null,
       country: data.country || null,
       city: data.city || null,
@@ -325,11 +326,9 @@ function downloadButton(pack, compact) {
 
 function byline(pack) {
   if (!pack.author.length) return null;
-  return el("span", { class: "byline" }, "by ", ...pack.author.flatMap((name, i) => [
+  return el("span", { class: "byline" }, "by ", ...pack.author.flatMap((login, i) => [
     i ? ", " : null,
-    /^@/.test(name)
-      ? el("a", { href: `https://github.com/${name.slice(1)}`, target: "_blank", rel: "noopener", text: name.slice(1) })
-      : name,
+    el("a", { href: `https://github.com/${encodeURIComponent(login)}`, target: "_blank", rel: "noopener", text: login }),
   ]));
 }
 
@@ -593,13 +592,9 @@ async function renderPackPage(container) {
       el("a", { class: "side-link", href: githubUrl("tree", pack.folder), target: "_blank", rel: "noopener" }, icon("github"), "Source files"),
       el("a", { class: "side-link", href: repoUrl("/issues/new?title=" + encodeURIComponent(`${pack.title}: `)), target: "_blank", rel: "noopener" }, icon("bug"), "Report an issue"),
       el("a", { class: "side-link", href: siteLink("install.html") }, icon("download"), "How to install")),
-    pack.author.length ? sidebarCard("Creators", ...pack.author.map((name) => {
-      const login = name.replace(/^@/, "");
-      return /^@/.test(name)
-        ? el("a", { class: "creator", href: `https://github.com/${login}`, target: "_blank", rel: "noopener" },
-            el("img", { src: `https://github.com/${encodeURIComponent(login)}.png?size=64`, alt: "", width: 32, height: 32, loading: "lazy" }), login)
-        : el("span", { class: "creator" }, icon("user"), name);
-    })) : null,
+    pack.author.length ? sidebarCard("Creators", ...pack.author.map((login) =>
+      el("a", { class: "creator", href: `https://github.com/${encodeURIComponent(login)}`, target: "_blank", rel: "noopener" },
+        el("img", { src: `https://github.com/${encodeURIComponent(login)}.png?size=64`, alt: "", width: 32, height: 32, loading: "lazy" }), login))) : null,
     sidebarCard("Details",
       detailRow("globe", "Country", [pack.country, pack.city].filter(Boolean).join(" · ")),
       detailRow("train", "Agency", pack.agency),
