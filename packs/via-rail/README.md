@@ -1,3 +1,17 @@
+---
+name: VIA Rail Venture
+author: "@TonyD365"
+version: 1.0.0
+country: Canada
+agency: VIA Rail Canada
+short: VIA
+color: "#ffc20e"
+tags: [Intercity, Locomotives]
+minecraft: [1.21.4]
+mtr: 4.0.5
+license: CC BY-NC-SA 4.0
+---
+
 # VIA Rail Venture
 
 VIA Rail Canada's new corridor train (Québec City – Windsor): the **Siemens Venture** trainset with its

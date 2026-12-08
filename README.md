@@ -9,7 +9,7 @@ Every pack is a ready-to-use `.zip` that you drop in your `resourcepacks` folder
 北美列车 MTR 追加包合集。每个包都是现成的 zip，下载后放进 `resourcepacks` 文件夹即可使用。
 
 > **Unofficial fan work.** These packs are not affiliated with, endorsed by, or connected to
-> GO Transit, Metrolinx, the TTC, VIA Rail Canada, or any other railway or transit agency. All names and logos
+> GO Transit, Metrolinx, the TTC, or any other railway or transit agency. All names and logos
 > belong to their owners. Packs are free and must stay free.
 >
 > **非官方粉丝作品**，与任何铁路或交通公司无关。所有包免费提供，禁止收费。
@@ -49,7 +49,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Can't make a pack yourself? Open an issu
   ["GO Train arrives at Guildwood GO Station"](https://freesound.org/people/PascalHD/sounds/816024/)
   by **PascalHD**, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
   They were cut, filtered and looped.
-- **VIA Rail pack:** the locomotive sounds come from the same recording by PascalHD (CC BY 4.0).
 - Each pack's own `CREDITS.txt` lists any further sources.
 - Contributors are credited on their pack's page.
 
