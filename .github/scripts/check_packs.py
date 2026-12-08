@@ -96,6 +96,10 @@ for folder in sorted(p for p in pathlib.Path("packs").iterdir() if p.is_dir()):
         elif not github_user_exists(login):
             errors.append(f"{where}/README.md: author '{author}' is not a GitHub account")
 
+import subprocess
+if subprocess.run([sys.executable, ".github/scripts/make_sitemap.py", "--check"]).returncode:
+    errors.append("docs/sitemap.xml is out of date: run python3 .github/scripts/make_sitemap.py and commit it")
+
 if errors:
     print("\n".join("✗ " + e for e in errors))
     sys.exit(1)

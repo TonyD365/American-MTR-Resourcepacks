@@ -9,7 +9,8 @@ each in its own folder with preview pictures and a page describing it.
 2. Create a folder for your pack in `packs/` that follows the **[folder format](#folder-format)** below
    exactly. The website reads these files by name, so a pack in the wrong format won't show up.
 3. Add one row for it to the **Packs** table in the main `README.md`, linking to your folder.
-4. Open a **pull request** that says:
+4. Run `python3 .github/scripts/make_sitemap.py` so search engines find your pack's page, and commit `docs/sitemap.xml`.
+5. Open a **pull request** that says:
    - what the pack adds (vehicles, eye candy, signs...), and where and from which era they come;
    - which MTR version you tested on.
 

@@ -623,6 +623,9 @@ async function renderPackPage(container) {
   document.title = `${pack.title} · ${SITE_NAME}`;
   reportLocation();
   document.querySelector('meta[name="description"]')?.setAttribute("content", pack.summary);
+  // search engines index each pack under its own address
+  document.querySelector('link[rel="canonical"]')?.setAttribute("href",
+    `https://worldmtr.pages.dev/pack?id=${encodeURIComponent(pack.id)}`);
 
   // header
   const copyButton = el("button", { class: "button icon-button", type: "button", title: "Copy link to this pack", "aria-label": "Copy link" }, icon("link"));
