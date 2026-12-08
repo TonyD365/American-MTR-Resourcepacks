@@ -10,7 +10,7 @@ each in its own folder with preview pictures and a page describing it.
    exactly. The website reads these files by name, so a pack in the wrong format won't show up.
 3. Add one row for it to the **Packs** table in the main `README.md`, linking to your folder.
 4. Open a **pull request** that says:
-   - which trains are included, and which agency and era they come from;
+   - which trains are included, and which agency, country and era they come from;
    - which MTR version you tested on.
 
 To update an existing pack, replace the zip in its folder, update its page and pictures if needed,
@@ -47,7 +47,7 @@ packs/
 |---|---|---|
 | Folder name | Lowercase letters, digits and dashes only, after the agency and train. No spaces. | `amtrak-acela`, `metra-mp36ph` |
 | Zip | **Exactly one** `.zip` in the folder, named in lowercase with dashes. `pack.mcmeta` must be at the root of the zip, not inside an extra folder. | `amtrak-acela-pack.zip` |
-| Thumbnail | Named exactly `thumbnail.png`, `thumbnail.jpg` or `thumbnail.webp`, in lowercase. A **16:9** picture, e.g. 1280 × 720, showing the train from the front corner. It becomes the pack's card on the [website](https://tonyd365.github.io/American-MTR-Resourcepacks/) and the big picture at the top of its page. | `thumbnail.png` |
+| Thumbnail | Named exactly `thumbnail.png`, `thumbnail.jpg` or `thumbnail.webp`, in lowercase. A **16:9** picture, e.g. 1280 × 720, showing the train from the front corner. It becomes the pack's card on the [website](https://tonyd365.github.io/World-MTR-Resourcepacks/) and the big picture at the top of its page. | `thumbnail.png` |
 | Page | Named exactly `README.md`. Its **first `#` heading** becomes the title, and its **first paragraph** becomes the short description on the card, so keep that paragraph to one or two sentences. Use the [template](#pack-page-template) below. | `README.md` |
 | Other pictures | Any lowercase name, linked from `README.md` with a relative path such as `![Inside](preview-inside.png)`. PNG, JPG or WebP. | `preview-inside.png` |
 | Sizes | Pictures under about 1 MB each. | |

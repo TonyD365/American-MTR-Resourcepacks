@@ -1,12 +1,12 @@
-# American MTR Resourcepacks
+# World MTR Resourcepacks
 
-A community collection of **North American train add-on packs** for the
+A community collection of **train add-on packs from around the world** for the
 [Minecraft Transit Railway (MTR)](https://modrinth.com/mod/minecraft-transit-railway) mod.
 Every pack is a ready-to-use `.zip` that you drop in your `resourcepacks` folder.
 
-**🌐 Website: [tonyd365.github.io/American-MTR-Resourcepacks](https://tonyd365.github.io/American-MTR-Resourcepacks/)**: browse every pack with pictures and download it in one click.
+**🌐 Website: [tonyd365.github.io/World-MTR-Resourcepacks](https://tonyd365.github.io/World-MTR-Resourcepacks/)**: browse every pack with pictures and download it in one click.
 
-北美列车 MTR 追加包合集。每个包都是现成的 zip，下载后放进 `resourcepacks` 文件夹即可使用。
+世界各地列车 MTR 追加包合集。每个包都是现成的 zip，下载后放进 `resourcepacks` 文件夹即可使用。
 
 > **Unofficial fan work.** These packs are not affiliated with, endorsed by, or connected to
 > GO Transit, Metrolinx, the TTC, or any other railway or transit agency. All names and logos
@@ -17,18 +17,18 @@ Every pack is a ready-to-use `.zip` that you drop in your `resourcepacks` folder
 ## Packs
 
 Each pack has its own folder in [`packs/`](packs), with the zip, a thumbnail, preview pictures and
-a page describing the trains. The [website](https://tonyd365.github.io/American-MTR-Resourcepacks/) lists them automatically.
+a page describing the trains. The [website](https://tonyd365.github.io/World-MTR-Resourcepacks/) lists them automatically.
 
-| Pack | Agency | Trains | Folder |
-|------|--------|--------|--------|
-| GO Train | GO Transit (Toronto) | MP54AC & F59PH locomotives, BiLevel coaches, new & classic cab cars | [packs/go-transit](packs/go-transit) |
-| TTC Subway & Streetcar | Toronto Transit Commission | Toronto Rocket and T1 subway trains, Flexity Outlook streetcar | [packs/ttc-subway](packs/ttc-subway) |
-| VIA Rail Venture | VIA Rail Canada | Siemens Venture corridor trainset with the Charger SCV-42 locomotive | [packs/via-rail](packs/via-rail) |
+| Pack | Country | Agency | Trains | Folder |
+|------|---------|--------|--------|--------|
+| GO Train | Canada | GO Transit (Toronto) | MP54AC & F59PH locomotives, BiLevel coaches, new & classic cab cars | [packs/go-transit](packs/go-transit) |
+| TTC Subway & Streetcar | Canada | Toronto Transit Commission | Toronto Rocket and T1 subway trains, Flexity Outlook streetcar | [packs/ttc-subway](packs/ttc-subway) |
+| VIA Rail Venture | Canada | VIA Rail Canada | Siemens Venture corridor trainset with the Charger SCV-42 locomotive | [packs/via-rail](packs/via-rail) |
 
 ## How to download and install
 
 1. Install **MTR 4.0.5 or newer**.
-2. Open the pack on the [website](https://tonyd365.github.io/American-MTR-Resourcepacks/) and press **Download**. Or, on GitHub, open the pack's
+2. Open the pack on the [website](https://tonyd365.github.io/World-MTR-Resourcepacks/) and press **Download**. Or, on GitHub, open the pack's
    folder from the table above and click the `.zip` file.
 3. On GitHub, click the **Download raw file** button (⬇) at the top right of the file view.
    Do **not** unzip the file.
