@@ -26,6 +26,10 @@ Typical consists:
 - **Today:** MP54AC Locomotive (Front) + BiLevel Coaches + Cab Car (Rear)
 - **Classic:** F59PH (Front) + BiLevel Coach, Classic + Cab Car, Classic Flat End (Rear)
 
+The classic flat-end cab car can also run in the middle of a train as an ordinary coach, as GO does with
+older cab cars. Its cab end connects to the next car with a gangway, so you can walk through. The end door
+is still drawn shut, so you walk through it.
+
 ![Every car, side on and from the front corner](preview-all-cars.png)
 
 ## Features
