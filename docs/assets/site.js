@@ -563,12 +563,13 @@ async function renderPackPage(container) {
     return;
   }
   document.title = `${pack.title} · ${SITE_NAME}`;
+  reportLocation();
   document.querySelector('meta[name="description"]')?.setAttribute("content", pack.summary);
 
   // header
   const copyButton = el("button", { class: "button icon-button", type: "button", title: "Copy link to this pack", "aria-label": "Copy link" }, icon("link"));
   copyButton.addEventListener("click", async () => {
-    await navigator.clipboard?.writeText(location.href.split("#")[0]);
+    await navigator.clipboard?.writeText(shareLink(false));
     copyButton.replaceChildren(icon("check"));
     setTimeout(() => copyButton.replaceChildren(icon("link")), 1500);
   });
@@ -779,6 +780,51 @@ async function renderMarkdownPage(container) {
   }
 }
 
+/* ------------------------------------------------------------------ inside the short-address frame */
+// The site can be shown full-window inside a frame on a short address. When it is, it tells that page where
+// it is after every move, so the address bar and tab title follow, and it learns the short address for "Copy link".
+
+const FRAMED = window.parent !== window;
+let frameBase = null; // the short address, e.g. https://example.pages.dev/, sent by the frame page
+
+/** This page's address, written as the short address when the site is framed. */
+function shareLink(withHash = true) {
+  const url = new URL(location.href);
+  if (!withHash) url.hash = "";
+  if (!frameBase) return url.href;
+  const page = url.pathname.split("/").pop() || "index.html";
+  const params = new URLSearchParams();
+  if (page !== "index.html") params.set("page", page);
+  for (const [key, value] of url.searchParams) params.append(key, value);
+  const query = params.toString();
+  return frameBase + (query ? "?" + query : "") + url.hash;
+}
+
+function reportLocation() {
+  if (FRAMED) parent.postMessage({ type: "wmtr:location", href: location.href, title: document.title }, "*");
+}
+
+function setUpFrame() {
+  if (!FRAMED) return;
+  window.addEventListener("message", (event) => {
+    const data = event.data;
+    if (event.source === parent && data?.type === "wmtr:frame" && /^https:\/\/[^\s]+$/.test(data.base || "")) frameBase = data.base;
+  });
+  const replace = history.replaceState.bind(history);
+  history.replaceState = (...args) => { replace(...args); reportLocation(); };
+  window.addEventListener("hashchange", reportLocation);
+  // other sites refuse to open inside a frame, so links that leave the site open in a new tab
+  document.addEventListener("click", (event) => {
+    const a = event.target.closest?.("a[href]");
+    if (!a || a.target || a.hasAttribute("download")) return;
+    if (new URL(a.href, location.href).origin !== location.origin) {
+      a.target = "_blank";
+      a.rel = "noopener";
+    }
+  }, true);
+  reportLocation();
+}
+
 /* ------------------------------------------------------------------ every page */
 
 function setUpHeader() {
@@ -819,6 +865,7 @@ function setUpHeader() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  setUpFrame();
   setUpHeader();
   const home = document.querySelector("[data-home]");
   if (home) renderHome(home);
