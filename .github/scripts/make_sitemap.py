@@ -6,13 +6,13 @@ The pack check fails if the sitemap is out of date.
 import pathlib, sys
 from xml.sax.saxutils import escape
 
-SITE = "https://tonyd365.github.io/World-MTR-Resourcepacks/"
-PAGES = ["", "packs.html", "install.html", "faq.html", "contribute.html"]
+SITE = "https://worldmtr.pages.dev/"
+PAGES = ["", "packs", "install", "faq", "contribute"]
 
 
 def sitemap():
     packs = sorted(p.name for p in pathlib.Path("packs").iterdir() if p.is_dir() and (p / "README.md").exists())
-    urls = [SITE + page for page in PAGES] + [f"{SITE}pack.html?id={name}" for name in packs]
+    urls = [SITE + page for page in PAGES] + [f"{SITE}pack?id={name}" for name in packs]
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     lines += [f"  <url><loc>{escape(url)}</loc></url>" for url in urls]
     lines.append("</urlset>")

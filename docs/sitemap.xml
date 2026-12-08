@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tonyd365.github.io/World-MTR-Resourcepacks/</loc></url>
-  <url><loc>https://tonyd365.github.io/World-MTR-Resourcepacks/packs.html</loc></url>
-  <url><loc>https://tonyd365.github.io/World-MTR-Resourcepacks/install.html</loc></url>
-  <url><loc>https://tonyd365.github.io/World-MTR-Resourcepacks/faq.html</loc></url>
-  <url><loc>https://tonyd365.github.io/World-MTR-Resourcepacks/contribute.html</loc></url>
-  <url><loc>https://tonyd365.github.io/World-MTR-Resourcepacks/pack.html?id=go-transit</loc></url>
-  <url><loc>https://tonyd365.github.io/World-MTR-Resourcepacks/pack.html?id=ttc-subway</loc></url>
-  <url><loc>https://tonyd365.github.io/World-MTR-Resourcepacks/pack.html?id=via-rail</loc></url>
+  <url><loc>https://worldmtr.pages.dev/</loc></url>
+  <url><loc>https://worldmtr.pages.dev/packs</loc></url>
+  <url><loc>https://worldmtr.pages.dev/install</loc></url>
+  <url><loc>https://worldmtr.pages.dev/faq</loc></url>
+  <url><loc>https://worldmtr.pages.dev/contribute</loc></url>
+  <url><loc>https://worldmtr.pages.dev/pack?id=go-transit</loc></url>
+  <url><loc>https://worldmtr.pages.dev/pack?id=ttc-subway</loc></url>
+  <url><loc>https://worldmtr.pages.dev/pack?id=via-rail</loc></url>
 </urlset>
