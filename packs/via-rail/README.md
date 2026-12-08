@@ -66,7 +66,7 @@ and end with **SCV-42 Locomotive (Rear)**.
 
 - **Locomotive:** the diesel engine, rolling and brake sounds are cut from a real GO Transit locomotive recording
   (see Credits). The SCV-42's own engine sounds different.
-- **Door chime:** a synthesised two-tone chime, an approximation.
+- **Door chime:** four short beeps on B5 as the doors close, synthesised to match a recording of the real train.
 
 The preview pictures are rendered outside the game, so lighting in game will look a little different.
 
