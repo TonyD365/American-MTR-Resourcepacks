@@ -206,7 +206,8 @@ function loadPack(pack) {
       images.push({ alt: m[1], src: resolveUrl(m[2], pack.folder) });
     }
     const worksWith = /\*\*Works with:\*\*\s*MTR\s*([\d.]+)/i.exec(body);
-    const log = await commitsFor(pack.folder).catch(() => []);
+    // the pack's own history: every commit that changed its zip (not edits to its page or the site)
+    const log = await commitsFor(pack.zip.path).catch(() => []);
     return {
       ...pack,
       title,
@@ -712,7 +713,7 @@ function openLightbox(images, start) {
 function changelogView(pack) {
   if (!pack.history.length) {
     return el("p", { class: "empty muted" }, "The change history could not be loaded. ",
-      el("a", { href: repoUrl(`/commits/${REF}/${encodePath(pack.folder)}`), target: "_blank", rel: "noopener", text: "See it on GitHub" }), ".");
+      el("a", { href: repoUrl(`/commits/${REF}/${encodePath(pack.zip.path)}`), target: "_blank", rel: "noopener", text: "See it on GitHub" }), ".");
   }
   const days = new Map();
   for (const c of pack.history) {
@@ -729,7 +730,7 @@ function changelogView(pack) {
 }
 
 async function versionsView(pack) {
-  const commits = await commitsFor(pack.zip.path);
+  const commits = pack.history;
   if (!commits.length) return el("p", { class: "empty muted", text: "No versions found." });
   // name each upload of the zip by its date; several on one day get .2, .3...
   const perDay = new Map();

@@ -45,8 +45,8 @@ packs/
 
 | What | Rule | Example |
 |---|---|---|
-| Folder name | Lowercase letters, digits and dashes only, after the agency and train. No spaces. | `amtrak-acela`, `metra-mp36ph` |
-| Zip | **Exactly one** `.zip` in the folder, named in lowercase with dashes. `pack.mcmeta` must be at the root of the zip, not inside an extra folder. | `amtrak-acela-pack.zip` |
+| Folder name | Lowercase letters, digits and dashes only, after the agency and train. No spaces. | `db-ice4`, `jr-east-e235` |
+| Zip | **Exactly one** `.zip` in the folder, named in lowercase with dashes. `pack.mcmeta` must be at the root of the zip, not inside an extra folder. | `db-ice4-pack.zip` |
 | Thumbnail | Named exactly `thumbnail.png`, `thumbnail.jpg` or `thumbnail.webp`, in lowercase. A **16:9** picture, e.g. 1280 × 720, showing the train from the front corner. It becomes the pack's card on the [website](https://tonyd365.github.io/World-MTR-Resourcepacks/) and the big picture at the top of its page. | `thumbnail.png` |
 | Page | Named exactly `README.md`. It starts with the **[metadata block](#metadata)**. Its **first `#` heading** becomes the title, and its **first paragraph** becomes the short description on the card, so keep that paragraph to one or two sentences. Use the [template](#pack-page-template) below. | `README.md` |
 | Other pictures | Any lowercase name, linked from `README.md` with a relative path such as `![Inside](preview-inside.png)`. PNG, JPG or WebP. | `preview-inside.png` |
@@ -60,14 +60,13 @@ pack's version, author, filters and compatibility box. GitHub shows it as a smal
 
 ```yaml
 ---
-name: Amtrak Acela
+name: DB ICE 4
 author: "@your-github-name"
 version: 1.0.0
-country: United States
-city: Boston – Washington
-agency: Amtrak
-short: ACELA
-color: "#1d5aa6"
+country: Germany
+agency: Deutsche Bahn
+short: ICE
+color: "#ec0016"
 tags: [High-speed rail, Intercity]
 minecraft: [1.21.4]
 mtr: 4.0.5
@@ -94,10 +93,10 @@ license: CC BY-NC-SA 4.0
 
 | Wrong | Why | Right |
 |---|---|---|
-| `packs/amtrak-acela-pack.zip` | The zip is not in its own folder. | `packs/amtrak-acela/amtrak-acela-pack.zip` |
-| `packs/Amtrak Acela/` | Capital letters and spaces. | `packs/amtrak-acela/` |
-| `packs/amtrak/acela/...` | The folder is nested one level too deep. | `packs/amtrak-acela/...` |
-| `packs/amtrak-acela/images/thumbnail.png` | The thumbnail is in a subfolder. | `packs/amtrak-acela/thumbnail.png` |
+| `packs/db-ice4-pack.zip` | The zip is not in its own folder. | `packs/db-ice4/db-ice4-pack.zip` |
+| `packs/DB ICE 4/` | Capital letters and spaces. | `packs/db-ice4/` |
+| `packs/db/ice4/...` | The folder is nested one level too deep. | `packs/db-ice4/...` |
+| `packs/db-ice4/images/thumbnail.png` | The thumbnail is in a subfolder. | `packs/db-ice4/thumbnail.png` |
 | `Thumbnail.PNG`, `cover.png` | Wrong name: the website won't find it. | `thumbnail.png` |
 | `readme.txt` | The page must be Markdown named `README.md`. | `README.md` |
 | README without the `---` block | The pack shows up without author, version or filters. | Start `README.md` with the [metadata block](#metadata). |
@@ -160,7 +159,7 @@ Your pack must:
 - **Work in game.** You loaded it with F3 + T, placed the train, rode it, and walked through the
   doors and cars without getting stuck.
 - **Use its own namespace.** Put files under a folder named after your pack, e.g.
-  `assets/mtr/amtrak_acela/`, and give vehicles unique ids, e.g. `amtrak_acela_cab`, so packs
+  `assets/mtr/db_ice4/`, and give vehicles unique ids, e.g. `db_ice4_cab`, so packs
   don't overwrite each other.
 - **Contain only material you are allowed to share:**
   - your own models, textures and sounds; or
@@ -189,7 +188,7 @@ Small fixes may be requested before merging. Please be patient: this is a hobby 
 ## Requesting a train
 
 You don't have to build anything to help. Open an **issue** titled
-`Request: <agency> <train>`, e.g. `Request: Metra MP36PH`, and include photos or links to
+`Request: <agency> <train>`, e.g. `Request: JR East E235`, and include photos or links to
 reference pictures.
 
 ## Be kind

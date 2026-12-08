@@ -9,15 +9,15 @@ Every pack is a ready-to-use `.zip` that you drop in your `resourcepacks` folder
 世界各地列车 MTR 追加包合集。每个包都是现成的 zip，下载后放进 `resourcepacks` 文件夹即可使用。
 
 > **Unofficial fan work.** These packs are not affiliated with, endorsed by, or connected to
-> GO Transit, Metrolinx, the TTC, or any other railway or transit agency. All names and logos
-> belong to their owners. Packs are free and must stay free.
+> any railway, transit agency or train maker. All names and logos belong to their owners. Packs are free and must stay free.
 >
 > **非官方粉丝作品**，与任何铁路或交通公司无关。所有包免费提供，禁止收费。
 
 ## Packs
 
 Each pack has its own folder in [`packs/`](packs), with the zip, a thumbnail, preview pictures and
-a page describing the trains. The [website](https://tonyd365.github.io/World-MTR-Resourcepacks/) lists them automatically.
+a page describing the trains. The [website](https://tonyd365.github.io/World-MTR-Resourcepacks/) lists every pack automatically,
+with filters by country and type. The table below is a quick index, in alphabetical order.
 
 | Pack | Country | Agency | Trains | Folder |
 |------|---------|--------|--------|--------|
@@ -39,17 +39,16 @@ a page describing the trains. The [website](https://tonyd365.github.io/World-MTR
 
 ## Contributing
 
-New trains are welcome: Amtrak, VIA Rail, Metra, NJ Transit, SEPTA, MBTA, LIRR, Metro-North, and more.
-See [CONTRIBUTING.md](CONTRIBUTING.md). Can't make a pack yourself? Open an issue and request one.
+Trains from any country are welcome: high-speed trains, metros, trams, commuter and intercity trains,
+locomotives and freight. See [CONTRIBUTING.md](CONTRIBUTING.md), or the
+[contribute page](https://tonyd365.github.io/World-MTR-Resourcepacks/contribute.html) on the website.
+Can't make a pack yourself? Open an issue and request one.
 
 ## Credits
 
-- **GO Train pack:** the engine, bell, rolling and brake sounds come from
-  ["GO Train arrives at Guildwood GO Station"](https://freesound.org/people/PascalHD/sounds/816024/)
-  by **PascalHD**, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-  They were cut, filtered and looped.
-- Each pack's own `CREDITS.txt` lists any further sources.
-- Contributors are credited on their pack's page.
+- Each pack's authors are named in its README's metadata and shown on its page on the website.
+- Third-party material, such as recorded sounds, is credited on the pack's page and in the
+  `CREDITS.txt` inside its zip, with its author, link and license.
 
 ## License
 
