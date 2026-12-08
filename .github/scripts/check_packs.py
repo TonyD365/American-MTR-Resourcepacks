@@ -78,6 +78,10 @@ for folder in sorted(p for p in pathlib.Path("packs").iterdir() if p.is_dir()):
             data[key] = [data[key]]
     if data.get("version") and not re.fullmatch(r"\d+\.\d+\.\d+", data["version"]):
         errors.append(f"{where}/README.md: version must look like 1.0.0, not '{data['version']}'")
+    if data.get("color") and not re.fullmatch(r"#[0-9a-fA-F]{6}", data["color"]):
+        errors.append(f"{where}/README.md: color must look like \"#1d5aa6\", not '{data['color']}'")
+    if data.get("short") and not re.fullmatch(r"[A-Za-z0-9]{1,5}", data["short"]):
+        errors.append(f"{where}/README.md: short must be 1 to 5 letters or digits, not '{data['short']}'")
     for author in data.get("author") or []:
         login = author[1:] if author.startswith("@") else None
         if not login or not re.fullmatch(r"[A-Za-z0-9](-?[A-Za-z0-9])*", login):

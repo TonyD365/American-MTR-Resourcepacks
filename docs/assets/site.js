@@ -220,6 +220,9 @@ function loadPack(pack) {
       city: data.city || null,
       agency: data.agency || null,
       tags: asList(data.tags),
+      color: /^#[0-9a-f]{6}$/i.test(data.color || "") ? data.color : lineColor(pack.id),
+      short: (/^[A-Za-z0-9]{1,5}$/.test(data.short || "") ? data.short
+        : (data.agency || title).split(/\s+/).map((w) => w[0]).join("").replace(/[^A-Za-z0-9]/g, "").slice(0, 3)).toUpperCase(),
       minecraft: asList(data.minecraft),
       mtr: data.mtr || (worksWith ? worksWith[1] : null),
       license: data.license || "CC BY-NC-SA 4.0",
@@ -234,6 +237,19 @@ function loadPack(pack) {
 
 async function loadAllPacks() {
   return Promise.all((await listPacks()).map(loadPack));
+}
+
+/** A steady colour for a pack that doesn't name one, from a set that reads well as a map line. */
+function lineColor(id) {
+  const colors = ["#1d5aa6", "#00853f", "#da291c", "#8a3ffc", "#e07b00", "#00838f", "#b0127e", "#5b6b00"];
+  let h = 0;
+  for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return colors[h % colors.length];
+}
+
+/** The pack's round line badge, like a line on a transit map. */
+function bullet(pack, big) {
+  return el("span", { class: big ? "bullet big" : "bullet", style: `--line:${pack.color}`, "aria-hidden": "true", text: pack.short });
 }
 
 /** Lower case, accents and markdown symbols removed, so a search ignores them. */
@@ -334,11 +350,12 @@ function byline(pack) {
 
 /** A pack in a list or grid of results, like a search result on a mod site. */
 function packResult(pack) {
-  const item = el("article", { class: "result" },
+  const item = el("article", { class: "result", style: `--line:${pack.color}` },
     el("a", { class: "result-thumb", href: packUrl(pack), tabindex: "-1", "aria-hidden": "true" }, thumbnailImage(pack, "thumb")),
     el("div", { class: "result-main" },
-      el("h3", { class: "result-title" },
-        el("a", { class: "stretched", href: packUrl(pack), text: pack.title }), " ", byline(pack)),
+      el("div", { class: "result-head" }, bullet(pack),
+        el("h3", { class: "result-title" }, el("a", { class: "stretched", href: packUrl(pack), text: pack.title })),
+        byline(pack)),
       el("p", { class: "result-summary", text: pack.summary }),
       el("div", { class: "tags" }, packTags(pack, false))),
     el("div", { class: "result-side" },
@@ -485,11 +502,21 @@ async function renderHome(root) {
     const packs = await loadAllPacks();
     const countries = new Set(packs.map((p) => p.country).filter(Boolean));
     const tags = new Set(packs.flatMap((p) => p.tags));
-    const stats = root.querySelector("[data-stats]");
-    if (stats) stats.replaceChildren(
-      el("div", { class: "hero-stat" }, el("strong", { text: packs.length }), el("span", { text: packs.length === 1 ? "pack" : "packs" })),
-      el("div", { class: "hero-stat" }, el("strong", { text: countries.size }), el("span", { text: countries.size === 1 ? "country" : "countries" })),
-      el("div", { class: "hero-stat" }, el("strong", { text: "Free" }), el("span", { text: "forever" })));
+    const route = root.querySelector("[data-route]");
+    if (route) {
+      const byName = [...packs].sort((a, b) => (a.country || "").localeCompare(b.country || "") || a.title.localeCompare(b.title));
+      route.replaceChildren(
+        ...byName.map((p, i) => el("a", { class: "stop", href: packUrl(p), style: `--line:${p.color};--i:${i}` },
+          el("span", { class: "stop-track" }), bullet(p, true),
+          el("strong", { class: "stop-name", text: p.title }),
+          el("span", { class: "stop-place", text: [p.city, p.country].filter(Boolean).join(", ") }))),
+        el("a", { class: "stop stop-next", href: siteLink("contribute.html"), style: `--i:${byName.length}` },
+          el("span", { class: "stop-track" }), el("span", { class: "bullet big", "aria-hidden": "true", text: "+" }),
+          el("strong", { class: "stop-name", text: "Your train" }),
+          el("span", { class: "stop-place", text: "Add the next line" })));
+      const note = root.querySelector("[data-route-note]");
+      if (note) note.textContent = `${packs.length} ${packs.length === 1 ? "pack" : "packs"} from ${countries.size} ${countries.size === 1 ? "country" : "countries"} so far. Every one is free.`;
+    }
     const recent = [...packs].sort(SORTS.updated.compare).slice(0, 4);
     latest.className = "results-list view-grid";
     latest.replaceChildren(...recent.map(packResult));
@@ -557,21 +584,24 @@ async function renderPackPage(container) {
     copyButton.replaceChildren(icon("check"));
     setTimeout(() => copyButton.replaceChildren(icon("link")), 1500);
   });
+  container.style.setProperty("--line", pack.color);
   const header = el("header", { class: "project-header" },
-    el("div", { class: "project-icon" }, thumbnailImage(pack, "thumb")),
     el("div", { class: "project-info" },
-      el("nav", { class: "crumbs", "aria-label": "Breadcrumb" }, el("a", { href: siteLink("packs.html"), text: "Packs" }), " / ", pack.title),
-      el("h1", {}, pack.title, pack.version ? el("span", { class: "version-badge", text: "v" + pack.version }) : null),
+      el("nav", { class: "crumbs", "aria-label": "Breadcrumb" }, el("a", { href: siteLink("packs.html"), text: "All packs" })),
+      el("div", { class: "project-name" }, bullet(pack, true),
+        el("h1", { text: pack.title }), pack.version ? el("span", { class: "version-badge", text: "v" + pack.version }) : null),
       el("p", { class: "lead", text: pack.summary }),
       el("div", { class: "project-stats" },
         el("span", { class: "stat" }, icon("file"), formatSize(pack.zip.size)),
         pack.updated ? el("span", { class: "stat", title: formatDate(pack.updated) }, icon("clock"), "Updated " + timeAgo(pack.updated)) : null,
         el("div", { class: "tags" }, packTags(pack)))),
-    el("div", { class: "project-actions" },
+    el("div", { class: "project-media" },
+      el("div", { class: "project-icon" }, thumbnailImage(pack, "thumb")),
+      el("div", { class: "project-actions" },
       el("a", { class: "button primary big", href: rawUrl(pack.zip.path), download: pack.zip.name },
         icon("download"), el("span", { text: "Download" })),
       el("a", { class: "button icon-button", href: githubUrl("tree", pack.folder), target: "_blank", rel: "noopener", title: "View on GitHub", "aria-label": "View on GitHub" }, icon("github")),
-      copyButton));
+      copyButton)));
 
   // tabs
   const tabBar = el("nav", { class: "tabs", role: "tablist" });
@@ -596,7 +626,7 @@ async function renderPackPage(container) {
       el("a", { class: "creator", href: `https://github.com/${encodeURIComponent(login)}`, target: "_blank", rel: "noopener" },
         el("img", { src: `https://github.com/${encodeURIComponent(login)}.png?size=64`, alt: "", width: 32, height: 32, loading: "lazy" }), login))) : null,
     sidebarCard("Details",
-      detailRow("globe", "Country", [pack.country, pack.city].filter(Boolean).join(" · ")),
+      detailRow("globe", "Where", [pack.city, pack.country].filter(Boolean).join(", ")),
       detailRow("train", "Agency", pack.agency),
       detailRow("tag", "Version", pack.version),
       detailRow("file", "License", el("a", { class: "detail-value", href: repoUrl("/blob/main/LICENSE"), target: "_blank", rel: "noopener", text: pack.license })),

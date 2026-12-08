@@ -5,6 +5,8 @@ version: 1.0.0
 country: Canada
 city: Toronto
 agency: GO Transit
+short: GO
+color: "#00853f"
 tags: [Commuter rail, Locomotives, Bilevel]
 minecraft: [1.21.4]
 mtr: 4.0.5

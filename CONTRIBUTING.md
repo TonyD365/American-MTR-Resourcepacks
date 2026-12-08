@@ -66,6 +66,8 @@ version: 1.0.0
 country: United States
 city: Boston – Washington
 agency: Amtrak
+short: ACELA
+color: "#1d5aa6"
 tags: [High-speed rail, Intercity]
 minecraft: [1.21.4]
 mtr: 4.0.5
@@ -81,6 +83,8 @@ license: CC BY-NC-SA 4.0
 | `country` | yes | Country the trains run in, in English, e.g. `Canada`, `Japan`. Used by the country filter. |
 | `city` | no | City or region. |
 | `agency` | yes | Railway or transit agency. |
+| `short` | no | The pack's line label, 1 to 5 letters or digits, shown in a round badge like a line on a transit map. Defaults to the agency's initials. |
+| `color` | no | The pack's line colour, as `"#rrggbb"` with the quotes: usually the agency's or train's main colour. Defaults to a colour picked from the name. |
 | `tags` | yes | One or more of: `Commuter rail`, `Subway`, `Streetcar`, `Light rail`, `Intercity`, `High-speed rail`, `Locomotives`, `Freight`, `Bilevel`. Ask in your pull request if you need a new one. |
 | `minecraft` | yes | Minecraft versions you tested on. |
 | `mtr` | yes | Lowest MTR version it works with. |

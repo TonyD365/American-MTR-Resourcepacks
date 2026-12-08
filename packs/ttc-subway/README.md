@@ -5,6 +5,8 @@ version: 1.0.0
 country: Canada
 city: Toronto
 agency: Toronto Transit Commission
+short: TTC
+color: "#da291c"
 tags: [Subway, Streetcar]
 minecraft: [1.21.4]
 mtr: 4.0.5

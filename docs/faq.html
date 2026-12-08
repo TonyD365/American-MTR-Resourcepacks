@@ -6,7 +6,10 @@
 <title>FAQ · World MTR Resourcepacks</title>
 <meta name="description" content="Answers to common questions about World MTR Resourcepacks.">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<script>document.documentElement.dataset.theme = localStorage.getItem("wmtr:theme") || "dark";</script>
+<script>document.documentElement.dataset.theme = localStorage.getItem("wmtr:theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400;0,600;0,800;1,400&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/site.js" defer></script>
 </head>
