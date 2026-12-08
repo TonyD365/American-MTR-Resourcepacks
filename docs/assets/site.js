@@ -503,21 +503,8 @@ async function renderHome(root) {
     const packs = await loadAllPacks();
     const countries = new Set(packs.map((p) => p.country).filter(Boolean));
     const tags = new Set(packs.flatMap((p) => p.tags));
-    const route = root.querySelector("[data-route]");
-    if (route) {
-      const byName = [...packs].sort((a, b) => (a.country || "").localeCompare(b.country || "") || a.title.localeCompare(b.title));
-      route.replaceChildren(
-        ...byName.map((p, i) => el("a", { class: "stop", href: packUrl(p), style: `--line:${p.color};--i:${i}` },
-          el("span", { class: "stop-track" }), bullet(p, true),
-          el("strong", { class: "stop-name", text: p.title }),
-          el("span", { class: "stop-place", text: [p.city, p.country].filter(Boolean).join(", ") }))),
-        el("a", { class: "stop stop-next", href: siteLink("contribute.html"), style: `--i:${byName.length}` },
-          el("span", { class: "stop-track" }), el("span", { class: "bullet big", "aria-hidden": "true", text: "+" }),
-          el("strong", { class: "stop-name", text: "Your train" }),
-          el("span", { class: "stop-place", text: "Add the next line" })));
-      const note = root.querySelector("[data-route-note]");
-      if (note) note.textContent = `${packs.length} ${packs.length === 1 ? "pack" : "packs"} from ${countries.size} ${countries.size === 1 ? "country" : "countries"} so far. Every one is free.`;
-    }
+    const note = root.querySelector("[data-route-note]");
+    if (note) note.textContent = `${packs.length} ${packs.length === 1 ? "pack" : "packs"} from ${countries.size} ${countries.size === 1 ? "country" : "countries"} so far. Every one is free.`;
     const recent = [...packs].sort(SORTS.updated.compare).slice(0, 4);
     latest.className = "results-list view-grid";
     latest.replaceChildren(...recent.map(packResult));
