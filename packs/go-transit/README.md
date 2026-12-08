@@ -1,3 +1,18 @@
+---
+name: GO Train
+author: "@TonyD365"
+version: 1.0.0
+country: Canada
+city: Toronto
+agency: GO Transit
+short: GO
+color: "#00853f"
+tags: [Commuter rail, Locomotives, Bilevel]
+minecraft: [1.21.4]
+mtr: 4.0.5
+license: CC BY-NC-SA 4.0
+---
+
 # GO Train
 
 GO Transit's Toronto commuter trains: today's green-and-white MP54AC set, plus the classic F59PH set
