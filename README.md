@@ -24,6 +24,7 @@ with filters by country and type. The table below is a quick index, in alphabeti
 | GO Train | Vehicles | Canada | GO Transit (Toronto) | MP54AC & F59PH locomotives, BiLevel coaches, new & classic cab cars | [packs/go-transit](packs/go-transit) |
 | TTC Subway & Streetcar | Vehicles | Canada | Toronto Transit Commission | Toronto Rocket and T1 subway trains, Flexity Outlook streetcar | [packs/ttc-subway](packs/ttc-subway) |
 | VIA Rail Venture | Vehicles | Canada | VIA Rail Canada | Siemens Venture corridor trainset with the Charger SCV-42 locomotive | [packs/via-rail](packs/via-rail) |
+| GO Platform Display | Eye candy | Canada | GO Transit (Toronto) | Outdoor platform screen (PIDS) in its weatherproof housing, on a pole, hanging or wall-mounted, platforms 1–4 | [packs/go-pids](packs/go-pids) |
 
 ## How to download and install
 
