@@ -23,6 +23,7 @@ a page describing the trains. The [website](https://tonyd365.github.io/World-MTR
 |------|---------|--------|--------|--------|
 | GO Train | Canada | GO Transit (Toronto) | MP54AC & F59PH locomotives, BiLevel coaches, new & classic cab cars | [packs/go-transit](packs/go-transit) |
 | TTC Subway & Streetcar | Canada | Toronto Transit Commission | Toronto Rocket and T1 subway trains, Flexity Outlook streetcar | [packs/ttc-subway](packs/ttc-subway) |
+| VIA Rail Venture | Canada | VIA Rail Canada | Siemens Venture corridor trainset with the Charger SCV-42 locomotive | [packs/via-rail](packs/via-rail) |
 
 ## How to download and install
 
