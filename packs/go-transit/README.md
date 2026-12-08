@@ -30,14 +30,20 @@ Typical consists:
 
 ## Features
 
+- **Real size:** every car is built to the real train's width and height (BiLevel coach 3.0 m wide and
+  4.85 m tall, MP54AC 3.24 m wide), with the windows, doors and colour bands measured from photos.
+  MTR's platforms are 1 m high, so they hide the lowest part of the car, as the real low platforms would not.
 - **Interior:** both decks, the mezzanines and the vestibules are fully modelled and walkable.
   You can board through the doors, climb both stairways and walk through the gangway into the next car.
   - Blue cloth seats with vinyl headrests, carpets, heater grilles and emergency exit bars.
   - Ceilings with light diffusers.
   - Stair nosings with step lights.
   - A washroom on the lower deck.
-- **Driving cabs:** the locomotives and cab cars have driving cabs you can sit in.
-  The classic cab car has the engineer's corner cab next to the end door.
+- **Driving cabs:** the locomotives and cab cars have driving cabs you can stand in, modelled after photos
+  of GO cabs: black desk, control stand with the LED speedometer, air gauges and reverser, an overhead
+  panel of indicator lamps and sun visors.
+  - **Door indicators:** two green lamps, L and R, light up while the doors on that side are open.
+  - The classic cab car has the engineer's corner cab next to the end door.
 - **Next-station displays:** scrolling orange LED signs on both decks, in the vestibules and on the mezzanines.
 - **Sounds:** recorded from a real GO train.
   - The diesel engine, bell, rolling noise and brake squeal are taken from a recording of a GO train.
