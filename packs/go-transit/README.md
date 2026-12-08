@@ -37,6 +37,9 @@ is still drawn shut, so you walk through it.
 - **Real size:** every car is built to the real train's width and height (BiLevel coach 3.0 m wide and
   4.85 m tall, MP54AC 3.24 m wide), with the windows, doors and colour bands measured from photos.
   MTR's platforms are 1 m high, so they hide the lowest part of the car, as the real low platforms would not.
+  - **Passenger windows:** they keep their real size and spacing but sit higher than on the real car. The real
+    windows are set for a seated passenger's eyes, while MTR riders always stand, so each window's middle is
+    about 1.45 m above its floor. The lower colour band rises with them.
 - **Interior:** both decks, the mezzanines and the vestibules are fully modelled and walkable.
   You can board through the doors, climb both stairways and walk through the gangway into the next car.
   - Blue cloth seats with vinyl headrests, carpets, heater grilles and emergency exit bars.
