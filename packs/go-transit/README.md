@@ -2,6 +2,7 @@
 name: GO Train
 author: "@TonyD365"
 version: 1.0.0
+type: vehicles
 country: Canada
 city: Toronto
 agency: GO Transit

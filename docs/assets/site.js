@@ -71,6 +71,10 @@ const ICONS = {
   right: '<path d="M9 5l7 7-7 7"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
   moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  lamp: '<path d="M12 21V10M8.5 21h7M8 4h8l-1.3 6H9.3z"/><path d="M12 2v2"/>',
+  sign: '<rect x="3.5" y="4" width="17" height="10" rx="1.5"/><path d="M12 14v7M8.5 21h7M7 9h10"/>',
+  rail: '<path d="M8.5 3 6.5 21M15.5 3l2 18M7.9 7.5h8.2M7.4 12h9.2M6.9 16.5h10.2"/>',
+  box: '<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',
   train: '<rect x="5" y="3.5" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l1.5-3.5M15 21l-1.5-3.5"/><circle cx="9" cy="14.5" r=".8"/><circle cx="15" cy="14.5" r=".8"/>',
 };
 
@@ -79,6 +83,16 @@ function icon(name) {
   span.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
   return span;
 }
+
+/** What a pack adds, from the "type" in its metadata. */
+const TYPES = [
+  { id: "vehicles", label: "Vehicles", one: "vehicle pack", icon: "train" },
+  { id: "eyecandy", label: "Eye candy", one: "eye candy pack", icon: "lamp" },
+  { id: "signs", label: "Signs", one: "sign pack", icon: "sign" },
+  { id: "rails", label: "Rails", one: "rail pack", icon: "rail" },
+  { id: "other", label: "Other", one: "add-on pack", icon: "box" },
+];
+const typeOf = (pack) => TYPES.find((t) => t.id === pack.type) || TYPES.at(-1);
 
 /* ------------------------------------------------------------------ GitHub */
 
@@ -220,6 +234,7 @@ function loadPack(pack) {
       country: data.country || null,
       city: data.city || null,
       agency: data.agency || null,
+      type: TYPES.some((t) => t.id === data.type) ? data.type : "other",
       tags: asList(data.tags),
       color: /^#[0-9a-f]{6}$/i.test(data.color || "") ? data.color : lineColor(pack.id),
       short: (/^[A-Za-z0-9]{1,5}$/.test(data.short || "") ? data.short
@@ -230,7 +245,7 @@ function loadPack(pack) {
       history: log,
       updated: log[0]?.date || null,
       published: log.at(-1)?.date || null,
-      search: searchText(pack.id, title, data.agency, data.country, data.city, asList(data.tags).join(" "), body),
+      search: searchText(pack.id, title, data.type === "eyecandy" ? "eye candy eyecandy" : data.type, data.agency, data.country, data.city, asList(data.tags).join(" "), body),
     };
   })());
   return packCache.get(pack.id);
@@ -304,6 +319,13 @@ function renderMarkdown(markdown, base, tokensFilter) {
 
 /* ------------------------------------------------------------------ shared pieces */
 
+/** The pack's square icon, like a project icon on a mod site: its picture, or its badge if it has none. */
+function packIcon(pack, className = "pack-icon") {
+  return el("span", { class: className }, pack.thumbnail
+    ? el("img", { src: rawUrl(pack.thumbnail), alt: "", loading: "lazy" })
+    : bullet(pack, true));
+}
+
 function thumbnailImage(pack, className) {
   if (!pack.thumbnail) return el("div", { class: className + " thumb-missing" }, icon("train"));
   return el("img", { class: className, src: rawUrl(pack.thumbnail), alt: pack.title || pack.id, loading: "lazy" });
@@ -325,7 +347,10 @@ function tagChip(text, href, kind = "") {
 }
 
 function packTags(pack, linked = true) {
-  const chips = [];
+  const type = typeOf(pack);
+  const chips = [linked
+    ? el("a", { class: "tag type", href: browseUrl({ type: type.id }) }, icon(type.icon), type.label)
+    : el("span", { class: "tag type" }, icon(type.icon), type.label)];
   if (pack.country) chips.push(tagChip(pack.country, linked && browseUrl({ country: pack.country }), "country"));
   for (const tag of pack.tags) chips.push(tagChip(tag, linked && browseUrl({ tag })));
   return chips;
@@ -352,9 +377,10 @@ function byline(pack) {
 /** A pack in a list or grid of results, like a search result on a mod site. */
 function packResult(pack) {
   const item = el("article", { class: "result", style: `--line:${pack.color}` },
-    el("a", { class: "result-thumb", href: packUrl(pack), tabindex: "-1", "aria-hidden": "true" }, thumbnailImage(pack, "thumb")),
+    el("a", { class: "result-banner", href: packUrl(pack), tabindex: "-1", "aria-hidden": "true" }, thumbnailImage(pack, "thumb")),
+    el("a", { class: "result-icon", href: packUrl(pack), tabindex: "-1", "aria-hidden": "true" }, packIcon(pack)),
     el("div", { class: "result-main" },
-      el("div", { class: "result-head" }, bullet(pack),
+      el("div", { class: "result-head" },
         el("h3", { class: "result-title" }, el("a", { class: "stretched", href: packUrl(pack), text: pack.title })),
         byline(pack)),
       el("p", { class: "result-summary", text: pack.summary }),
@@ -406,6 +432,7 @@ async function renderBrowse(root) {
     q: params.get("q") || "",
     sort: params.get("sort") || "",
     view: localStorage.getItem("wmtr:view") || "list",
+    type: TYPES.some((t) => t.id === params.get("type")) ? params.get("type") : "",
     selected: Object.fromEntries(FACETS.map((f) => [f.key, new Set(params.getAll(f.key))])),
   };
   input.value = state.q;
@@ -450,6 +477,17 @@ async function renderBrowse(root) {
     filters.append(group);
   }
 
+  // tabs for each kind of add-on, like the project types on a mod site
+  const typeTabs = root.querySelector("[data-type-tabs]");
+  const typeButtons = [{ id: "", label: "All", icon: "grid" }, ...TYPES].map((type) => {
+    const n = type.id ? packs.filter((p) => p.type === type.id).length : packs.length;
+    const button = el("button", { class: "type-tab", type: "button", "data-type": type.id },
+      icon(type.icon), type.label, el("span", { class: "type-count", text: n }));
+    button.addEventListener("click", () => { state.type = type.id; update(); });
+    return button;
+  });
+  typeTabs?.replaceChildren(...typeButtons);
+
   const viewButtons = root.querySelectorAll("[data-view]");
   for (const button of viewButtons) {
     button.addEventListener("click", () => {
@@ -464,7 +502,9 @@ async function renderBrowse(root) {
     const words = searchWords(state.q);
     const sort = SORTS[state.sort] ? state.sort : words.length ? "relevance" : "updated";
     sortSelect.value = sort;
-    let shown = packs.filter((pack) => words.every((w) => pack.search.includes(w)) &&
+    for (const button of typeButtons) button.setAttribute("aria-pressed", String(button.dataset.type === state.type));
+    const ofType = state.type ? packs.filter((p) => p.type === state.type) : packs;
+    let shown = ofType.filter((pack) => words.every((w) => pack.search.includes(w)) &&
       FACETS.every((f) => !state.selected[f.key].size || facet_any(f, pack)));
     function facet_any(f, pack) { return f.values(pack).some((v) => state.selected[f.key].has(v)); }
     shown = sort === "relevance"
@@ -474,15 +514,23 @@ async function renderBrowse(root) {
     results.className = `results-list view-${state.view}`;
     for (const button of viewButtons) button.setAttribute("aria-pressed", String(button.dataset.view === state.view));
     const filtered = words.length || FACETS.some((f) => state.selected[f.key].size);
-    count.textContent = filtered ? `${shown.length} of ${packs.length} packs` : `${packs.length} pack${packs.length === 1 ? "" : "s"}`;
-    results.replaceChildren(...(shown.length ? shown.map(packResult) : [el("div", { class: "empty" },
-      el("p", { text: words.length ? `No packs match "${state.q.trim()}".` : "No packs match these filters." }),
-      el("p", { class: "muted" }, "Try fewer filters, or ",
-        el("a", { href: repoUrl("/issues/new?title=" + encodeURIComponent("Request: ")), target: "_blank", rel: "noopener", text: "request a train" }), "."))]));
+    count.textContent = filtered ? `${shown.length} of ${ofType.length} packs` : `${ofType.length} pack${ofType.length === 1 ? "" : "s"}`;
+    const typeLabel = TYPES.find((t) => t.id === state.type);
+    const empty = !ofType.length && typeLabel
+      ? el("div", { class: "empty" },
+          el("p", { text: `No ${typeLabel.label.toLowerCase()} packs yet.` }),
+          el("p", { class: "muted" }, "Made one? ", el("a", { href: siteLink("contribute.html"), text: "Add it to the collection" }),
+            ", or ", el("a", { href: repoUrl("/issues/new?title=" + encodeURIComponent("Request: ")), target: "_blank", rel: "noopener", text: "request one" }), "."))
+      : el("div", { class: "empty" },
+          el("p", { text: words.length ? `No packs match "${state.q.trim()}".` : "No packs match these filters." }),
+          el("p", { class: "muted" }, "Try fewer filters, or ",
+            el("a", { href: repoUrl("/issues/new?title=" + encodeURIComponent("Request: ")), target: "_blank", rel: "noopener", text: "request an add-on" }), "."));
+    results.replaceChildren(...(shown.length ? shown.map(packResult) : [empty]));
 
     const url = new URL(location.href);
     url.search = "";
     if (REF !== "main") url.searchParams.set("ref", REF);
+    if (state.type) url.searchParams.set("type", state.type);
     if (state.q.trim()) url.searchParams.set("q", state.q.trim());
     for (const f of FACETS) for (const v of state.selected[f.key]) url.searchParams.append(f.key, v);
     if (state.sort && state.sort !== (words.length ? "relevance" : "updated")) url.searchParams.set("sort", state.sort);
@@ -504,8 +552,14 @@ async function renderHome(root) {
     const countries = new Set(packs.map((p) => p.country).filter(Boolean));
     const tags = new Set(packs.flatMap((p) => p.tags));
     const note = root.querySelector("[data-route-note]");
-    if (note) note.textContent = `${packs.length} ${packs.length === 1 ? "pack" : "packs"} from ${countries.size} ${countries.size === 1 ? "country" : "countries"} so far. Every one is free.`;
-    const recent = [...packs].sort(SORTS.updated.compare).slice(0, 4);
+    if (note) note.textContent = `${packs.length} ${packs.length === 1 ? "pack" : "packs"} so far, from ${countries.size} ${countries.size === 1 ? "country" : "countries"}. Every one is free.`;
+    const types = root.querySelector("[data-type-cards]");
+    if (types) types.replaceChildren(...TYPES.map((type) => {
+      const n = packs.filter((p) => p.type === type.id).length;
+      return el("a", { class: "type-card", href: browseUrl({ type: type.id }) }, icon(type.icon),
+        el("strong", { text: type.label }), el("span", { class: "muted", text: n ? `${n} ${n === 1 ? "pack" : "packs"}` : "None yet: add the first" }));
+    }));
+    const recent = [...packs].sort(SORTS.updated.compare).slice(0, 6);
     latest.className = "results-list view-grid";
     latest.replaceChildren(...recent.map(packResult));
     const chips = root.querySelector("[data-browse-chips]");
@@ -579,22 +633,20 @@ async function renderPackPage(container) {
   });
   container.style.setProperty("--line", pack.color);
   const header = el("header", { class: "project-header" },
+    packIcon(pack, "pack-icon big"),
     el("div", { class: "project-info" },
-      el("nav", { class: "crumbs", "aria-label": "Breadcrumb" }, el("a", { href: siteLink("packs.html"), text: "All packs" })),
-      el("div", { class: "project-name" }, bullet(pack, true),
+      el("div", { class: "project-name" },
         el("h1", { text: pack.title }), pack.version ? el("span", { class: "version-badge", text: "v" + pack.version }) : null),
       el("p", { class: "lead", text: pack.summary }),
       el("div", { class: "project-stats" },
         el("span", { class: "stat" }, icon("file"), formatSize(pack.zip.size)),
         pack.updated ? el("span", { class: "stat", title: formatDate(pack.updated) }, icon("clock"), "Updated " + timeAgo(pack.updated)) : null,
         el("div", { class: "tags" }, packTags(pack)))),
-    el("div", { class: "project-media" },
-      el("div", { class: "project-icon" }, thumbnailImage(pack, "thumb")),
-      el("div", { class: "project-actions" },
+    el("div", { class: "project-actions" },
       el("a", { class: "button primary big", href: rawUrl(pack.zip.path), download: pack.zip.name },
         icon("download"), el("span", { text: "Download" })),
       el("a", { class: "button icon-button", href: githubUrl("tree", pack.folder), target: "_blank", rel: "noopener", title: "View on GitHub", "aria-label": "View on GitHub" }, icon("github")),
-      copyButton)));
+      copyButton));
 
   // tabs
   const tabBar = el("nav", { class: "tabs", role: "tablist" });
@@ -619,6 +671,7 @@ async function renderPackPage(container) {
       el("a", { class: "creator", href: `https://github.com/${encodeURIComponent(login)}`, target: "_blank", rel: "noopener" },
         el("img", { src: `https://github.com/${encodeURIComponent(login)}.png?size=64`, alt: "", width: 32, height: 32, loading: "lazy" }), login))) : null,
     sidebarCard("Details",
+      detailRow(typeOf(pack).icon, "Type", typeOf(pack).label),
       detailRow("globe", "Where", [pack.city, pack.country].filter(Boolean).join(", ")),
       detailRow("train", "Agency", pack.agency),
       detailRow("tag", "Version", pack.version),
@@ -756,8 +809,9 @@ function installView(pack) {
         "In game, open Options → Resource Packs → Open Pack Folder, and move the zip there."),
       el("li", {}, el("strong", { text: "Turn it on. " }),
         "Move the pack to the Selected side and press Done. If Minecraft says it was made for another version, choose Yes: it still works."),
-      el("li", {}, el("strong", { text: "Use the trains. " }),
-        "The new vehicles appear in MTR's vehicle list when you set up a siding in your depot.")),
+      el("li", {}, el("strong", { text: "Use it. " }), pack.type === "vehicles"
+        ? "The new vehicles appear in MTR's vehicle list when you set up a siding in your depot."
+        : "The new items appear in MTR's own lists for them, next to the built-in ones.")),
     el("p", {}, "Stuck? See the ", el("a", { href: siteLink("install.html#troubleshooting"), text: "full install guide and troubleshooting" }), "."));
 }
 

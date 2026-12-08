@@ -2,6 +2,7 @@
 name: VIA Rail Venture
 author: "@TonyD365"
 version: 1.0.0
+type: vehicles
 country: Canada
 agency: VIA Rail Canada
 short: VIA
