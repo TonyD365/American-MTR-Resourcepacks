@@ -50,7 +50,7 @@ world's trains or the real time. For live arrivals, use the live display below.
 ## Live display
 
 The pack also restyles MTR's own **Horizontal PIDS 2** block as a GO display: grey housing and hood, a
-"Departures | Départs" header with the GO logo, and a bilingual notice at the bottom. MTR still fills the
+"Platform | Quai" top bar with the accessibility symbol and GO logo, and the bilingual service notice at the bottom, laid out like the real screen. MTR still fills the
 middle with your world's real trains: route number and destination, and minutes to arrival.
 
 - It replaces **every** Horizontal PIDS 2 in the world. Horizontal PIDS 1 and 3 and the vertical ones keep
