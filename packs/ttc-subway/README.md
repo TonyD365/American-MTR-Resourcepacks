@@ -47,7 +47,6 @@ The stainless steel train on Line 1 and Line 4, with open gangways along the who
 - **Displays:**
   - Scrolling next-station signs.
   - Lit strip maps above the doors.
-  - "Exit this side" arrows on the ceiling signs.
 - **Driving cabs:** both ends have a cab you can sit in.
 
 ![Toronto Rocket inside: saloon, seats, doors, gangway and driving cab](preview-inside.png)
