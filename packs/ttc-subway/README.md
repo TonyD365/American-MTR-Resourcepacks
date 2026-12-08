@@ -39,11 +39,11 @@ How to put them together:
 
 The stainless steel train on Line 1 and Line 4, with open gangways along the whole train.
 
-- **Interior:**
-  - Red patterned seats.
-  - Red grab poles.
-  - Speckled grey flooring with priority seating areas.
-  - Wall maps and ads.
+- **Interior,** after photos of the real cars:
+  - Red single seats with grey shells, stainless steel dividers between them.
+  - Stainless steel grab poles with red sleeves; glass draft screens by the doors.
+  - Light grey floor with a red line down the aisle and at the doors.
+  - Ad frames, chrome window sills, heater grilles, cameras and fire extinguishers.
 - **Displays:**
   - Scrolling next-station signs.
   - Lit strip maps above the doors.
@@ -54,7 +54,7 @@ The stainless steel train on Line 1 and Line 4, with open gangways along the who
 ## T1
 
 The stainless steel train on Line 2, built in married pairs. You walk between the two cars of
-a pair, but not between pairs.
+a pair, but not between pairs. Inside: plain red and blue seats, stainless steel poles and a grey floor.
 
 ![T1: 6-car train, married pair, single car and open doors](preview-t1-side.png)
 ![T1 front end](preview-t1-front.png)
@@ -63,7 +63,8 @@ a pair, but not between pairs.
 ## Flexity Outlook streetcar
 
 Toronto's red low-floor streetcar, made of five modules you can walk through end to end.
-Like the real streetcar, its doors are on the right-hand side only.
+Like the real streetcar, its doors are on the right-hand side only. Inside: red and black patterned
+seats, stainless steel poles with red STOP buttons by the doors.
 
 ![Flexity Outlook: both sides and open doors](preview-flexity-side.png)
 ![Flexity Outlook front end](preview-flexity-front.png)
