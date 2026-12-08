@@ -515,7 +515,11 @@ async function renderHome(root) {
   } catch (error) {
     showError(latest, error.message);
   }
-  const form = root.querySelector("[data-home-search]");
+}
+
+/** A search box that opens the Packs page with what was typed (home page, page not found). */
+function setUpSearchForm() {
+  const form = document.querySelector("[data-home-search]");
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
     const q = form.querySelector("input").value.trim();
@@ -785,19 +789,16 @@ async function renderMarkdownPage(container) {
 // it is after every move, so the address bar and tab title follow, and it learns the short address for "Copy link".
 
 const FRAMED = window.parent !== window;
-let frameBase = null; // the short address, e.g. https://example.pages.dev/, sent by the frame page
+let frameBase = null; // the short address, e.g. https://worldmtr.pages.dev/, sent by the frame page
 
 /** This page's address, written as the short address when the site is framed. */
 function shareLink(withHash = true) {
   const url = new URL(location.href);
   if (!withHash) url.hash = "";
   if (!frameBase) return url.href;
-  const page = url.pathname.split("/").pop() || "index.html";
-  const params = new URLSearchParams();
-  if (page !== "index.html") params.set("page", page);
-  for (const [key, value] of url.searchParams) params.append(key, value);
-  const query = params.toString();
-  return frameBase + (query ? "?" + query : "") + url.hash;
+  // install.html becomes <short address>/install, keeping ?id=… and #…
+  const page = (url.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");
+  return frameBase + (page === "index" ? "" : page) + url.search + url.hash;
 }
 
 function reportLocation() {
@@ -866,6 +867,7 @@ function setUpHeader() {
 
 document.addEventListener("DOMContentLoaded", () => {
   setUpFrame();
+  setUpSearchForm();
   setUpHeader();
   const home = document.querySelector("[data-home]");
   if (home) renderHome(home);
