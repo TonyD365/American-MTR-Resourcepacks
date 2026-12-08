@@ -1,7 +1,7 @@
 ---
 name: GO Platform Display
 author: "@TonyD365"
-version: 1.0.0
+version: 1.1.0
 type: eyecandy
 country: Canada
 city: Greater Toronto and Hamilton Area
@@ -44,8 +44,22 @@ The number is the platform shown in the top bar ("Platform | Quai 2"). Turn or s
   "Arrived / Arrivé", "12 Coaches | Voitures" and a bilingual service notice at the bottom.
 - The screen is painted at high resolution so the small text stays readable up close.
 
-The screen is a **picture, not live**: MTR 4 eye candy is a fixed model, so it can't show your world's
-trains or the real time. For live arrivals, use MTR's own PIDS blocks next to it.
+The eye candy screen is a **picture, not live**: MTR 4 eye candy is a fixed model, so it can't show your
+world's trains or the real time. For live arrivals, use the live display below.
+
+## Live display
+
+The pack also restyles MTR's own **Horizontal PIDS 2** block as a GO display: grey housing and hood, a
+"Departures | Départs" header with the GO logo, and a bilingual notice at the bottom. MTR still fills the
+middle with your world's real trains: route number and destination, and minutes to arrival.
+
+- It replaces **every** Horizontal PIDS 2 in the world. Horizontal PIDS 1 and 3 and the vertical ones keep
+  MTR's look, so use Horizontal PIDS 2 only where you want GO screens.
+- MTR draws the arrival text itself, in its own orange pixel font, in three rows. A resource pack can't
+  change that text, and the brush only sets messages, hidden rows and platforms.
+- Give a route a number such as `LW` in MTR's route settings to show it before the destination.
+
+![Live display with sample arrivals](preview-live.png)
 
 ![All three mountings](preview-variants.png)
 
