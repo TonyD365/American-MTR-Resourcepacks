@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>World MTR Resourcepacks</title>
-<meta name="description" content="Free train add-on packs from around the world for the Minecraft Transit Railway (MTR) mod.">
+<meta name="description" content="Free add-on packs from around the world for the Minecraft Transit Railway (MTR) mod.">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <script>document.documentElement.dataset.theme = localStorage.getItem("wmtr:theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/site.js" defer></script>
 </head>
@@ -33,10 +33,10 @@
 <main data-home>
   <section class="hero">
     <div class="wrap">
-      <h1>Trains from around the world for Minecraft Transit Railway</h1>
-      <p class="hero-lede">Free add-on packs for the MTR mod, built and shared by players. Search for a train, an agency or a city, or browse them all.</p>
+      <h1>Add-ons from around the world for Minecraft Transit Railway</h1>
+      <p class="hero-lede">Vehicles, eye candy, signs and more for the MTR mod. Free, and built and shared by players.</p>
       <form class="hero-search" data-home-search role="search">
-        <div class="search"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></span><input type="search" name="q" placeholder="Search trains, agencies, cities" aria-label="Search packs" autocomplete="off"><kbd>/</kbd></div>
+        <div class="search"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></span><input type="search" name="q" placeholder="Search vehicles, eye candy, agencies, cities" aria-label="Search packs" autocomplete="off"><kbd>/</kbd></div>
         <button class="button primary big" type="submit">Search</button>
       </form>
       <p class="route-note muted" data-route-note></p>
@@ -53,7 +53,8 @@
     </section>
 
     <section class="section">
-      <h2>Browse by country and type</h2>
+      <h2>Browse by type</h2>
+      <div class="type-cards" data-type-cards></div>
       <div class="tags chips" data-browse-chips></div>
     </section>
 
@@ -70,10 +71,10 @@
       </div>
       <div>
         <h2>Add your train</h2>
-        <p>Made a pack for MTR? Give it a folder here with its zip, a picture and a page, and open a pull request. The site lists it as soon as it is merged.</p>
+        <p>Made an add-on for MTR? Give it a folder here with its zip, a picture and a page, and open a pull request. The site lists it as soon as it is merged.</p>
         <div class="actions">
           <a class="button primary" href="contribute.html" data-page="contribute.html">How to contribute</a>
-          <a class="button" href="https://github.com/TonyD365/World-MTR-Resourcepacks/issues/new?title=Request%3A%20">Request a train</a>
+          <a class="button" href="https://github.com/TonyD365/World-MTR-Resourcepacks/issues/new?title=Request%3A%20">Request an add-on</a>
         </div>
         <p class="muted small">Can't build one yourself? A request with photos helps someone else pick it up.</p>
       </div>
@@ -85,13 +86,13 @@
     <div class="footer-grid">
       <div>
         <div class="footer-brand"><img src="assets/logo.svg" alt="">World MTR Resourcepacks</div>
-        <p>Free, community-made train packs from around the world for the Minecraft Transit Railway mod.</p>
+        <p>Free, community-made add-ons from around the world for the Minecraft Transit Railway mod.</p>
       </div>
       <div>
         <h3>Packs</h3>
         <a href="packs.html" data-page="packs.html">Browse all</a>
         <a href="packs.html?sort=published" data-page="packs.html">Newest</a>
-        <a href="https://github.com/TonyD365/World-MTR-Resourcepacks/issues/new?title=Request%3A%20" >Request a train</a>
+        <a href="https://github.com/TonyD365/World-MTR-Resourcepacks/issues/new?title=Request%3A%20" >Request an add-on</a>
       </div>
       <div>
         <h3>Help</h3>

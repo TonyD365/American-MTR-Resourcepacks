@@ -5,7 +5,8 @@ Set GITHUB_TOKEN to check that every author is a real GitHub account.
 """
 import json, os, pathlib, re, sys, urllib.error, urllib.request
 
-REQUIRED = ["name", "author", "version", "country", "agency", "tags", "minecraft", "mtr"]
+REQUIRED = ["name", "author", "version", "type", "tags", "minecraft", "mtr"]
+TYPES = {"vehicles", "eyecandy", "signs", "rails", "other"}
 LISTS = {"author", "tags", "minecraft"}
 errors = []
 
@@ -78,6 +79,12 @@ for folder in sorted(p for p in pathlib.Path("packs").iterdir() if p.is_dir()):
             data[key] = [data[key]]
     if data.get("version") and not re.fullmatch(r"\d+\.\d+\.\d+", data["version"]):
         errors.append(f"{where}/README.md: version must look like 1.0.0, not '{data['version']}'")
+    if data.get("type") and data["type"] not in TYPES:
+        errors.append(f"{where}/README.md: type must be one of {', '.join(sorted(TYPES))}, not '{data['type']}'")
+    if data.get("type") == "vehicles":
+        for key in ("country", "agency"):
+            if not data.get(key):
+                errors.append(f"{where}/README.md: a vehicles pack needs '{key}'")
     if data.get("color") and not re.fullmatch(r"#[0-9a-fA-F]{6}", data["color"]):
         errors.append(f"{where}/README.md: color must look like \"#1d5aa6\", not '{data['color']}'")
     if data.get("short") and not re.fullmatch(r"[A-Za-z0-9]{1,5}", data["short"]):

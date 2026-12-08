@@ -2,6 +2,7 @@
 name: TTC Subway & Streetcar
 author: "@TonyD365"
 version: 1.0.0
+type: vehicles
 country: Canada
 city: Toronto
 agency: Toronto Transit Commission
