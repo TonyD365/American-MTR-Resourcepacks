@@ -47,7 +47,9 @@ The stainless steel train on Line 1 and Line 4, with open gangways along the who
 - **Displays:**
   - Scrolling next-station signs.
   - Lit strip maps above the doors.
-- **Driving cabs:** both ends have a cab you can sit in.
+- **Driving cabs:** both ends have a cab you can sit in, rebuilt from photos of the real Toronto Rocket
+  cab: a black wraparound console on the driver's side with a tilted instrument panel and touchscreen.
+  The T1 and Flexity cabs are more detailed too.
 
 ![Toronto Rocket inside: saloon, seats, doors, gangway and driving cab](preview-inside.png)
 
