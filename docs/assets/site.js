@@ -1,8 +1,8 @@
-// American MTR Resourcepacks website.
+// World MTR Resourcepacks website.
 // Every pack is a folder in packs/ of the repository: a .zip, README.md and thumbnail.png (or .jpg/.webp).
 // The list is read live from GitHub, so a merged pack shows up here without rebuilding the site.
 
-const REPO = { owner: "TonyD365", name: "American-MTR-Resourcepacks" };
+const REPO = { owner: "TonyD365", name: "World-MTR-Resourcepacks" };
 const REF = new URLSearchParams(location.search).get("ref") || "main"; // ?ref=branch previews another branch
 const CACHE_MINUTES = 10;
 
@@ -213,7 +213,7 @@ async function renderPackPage(container) {
       return;
     }
     const { title, summary, markdown } = await readPack(pack);
-    document.title = `${title} · American MTR Resourcepacks`;
+    document.title = `${title} · World MTR Resourcepacks`;
 
     const download = el("a", { class: "button primary", href: rawUrl(pack.zip.path), download: pack.zip.name },
       el("span", { text: "Download" }), el("small", { text: `${pack.zip.name} · ${formatSize(pack.zip.size)}` }));
