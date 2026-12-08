@@ -190,10 +190,13 @@ function loadPack(pack) {
     const title = data.name || (heading >= 0 ? lines[heading].replace(/^#\s+/, "").trim() : pack.id.replace(/-/g, " "));
     let summary = data.summary || "";
     if (!summary) {
+      // the first paragraph that is plain text (not a heading, picture, "**Label:**" line, table, quote or list)
+      let skipping = false;
       for (const line of lines.slice(heading + 1)) {
         const text = line.trim();
-        if (!text) { if (summary) break; continue; }
-        if (/^(#|!\[|\*\*|\||>|-|\d+\.)/.test(text)) { if (summary) break; continue; }
+        if (!text) { if (summary) break; skipping = false; continue; }
+        if (skipping) continue;
+        if (!summary && /^(#|!\[|\*\*\w[^*]*:\*\*|\||>|-|\d+\.|```)/.test(text)) { skipping = true; continue; }
         summary += (summary ? " " : "") + text;
       }
       summary = summary.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/[*_`]/g, "");
@@ -403,7 +406,10 @@ async function renderBrowse(root) {
   // the filter sidebar, built from what the packs say about themselves
   const checkboxes = [];
   filters.replaceChildren(el("div", { class: "filters-head" },
-    el("h2", { text: "Filters" }),
+    el("h2", {}, el("button", { class: "filters-toggle", type: "button", "aria-expanded": "false", text: "Filters", onclick: (event) => {
+      const open = filters.classList.toggle("open");
+      event.currentTarget.setAttribute("aria-expanded", String(open));
+    } })),
     el("button", { class: "link-button", type: "button", text: "Clear all", onclick: () => {
       for (const set of Object.values(state.selected)) set.clear();
       for (const box of checkboxes) box.checked = false;
@@ -712,7 +718,8 @@ async function versionsView(pack) {
   const table = el("table", { class: "versions" },
     el("thead", {}, el("tr", {}, el("th", { text: "Version" }), el("th", { text: "Changes" }), el("th", { text: "Published" }), el("th", { text: "" }))),
     el("tbody", {}, named.map((v, i) => el("tr", {},
-      el("td", {}, el("strong", { text: v.name }), i === 0 ? el("span", { class: "latest", text: "Latest" }) : null),
+      el("td", {}, el("strong", { text: i === 0 && pack.version ? "v" + pack.version : v.name }), i === 0 ? el("span", { class: "latest", text: "Latest" }) : null,
+        i === 0 && pack.version ? el("div", { class: "muted small", text: v.name }) : null),
       el("td", { class: "version-changes" }, el("a", { href: v.url, target: "_blank", rel: "noopener", text: commitTitle(v.message) })),
       el("td", { class: "muted nowrap", title: formatDate(v.date), text: timeAgo(v.date) }),
       el("td", {}, el("a", { class: "button icon-button" + (i === 0 ? " primary" : ""), href: rawUrl(pack.zip.path, v.sha), download: pack.zip.name, title: `Download ${v.name}`, "aria-label": `Download ${v.name}` }, icon("download")))))));

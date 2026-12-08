@@ -162,8 +162,9 @@ select {
 .facet-option:hover { background: var(--raised); }
 .facet-option input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
 .facet-count { margin-left: auto; color: var(--muted); font-size: 0.8rem; }
-.toolbar { display: flex; gap: 10px; align-items: center; }
-.toolbar .search { flex: 1; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.filters-toggle { all: unset; cursor: default; }
+.toolbar .search { flex: 1 1 260px; }
 .view-toggle { display: flex; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 3px; }
 .view-toggle button { width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 9px; background: none; color: var(--muted); cursor: pointer; }
 .view-toggle button[aria-pressed="true"] { background: var(--raised); color: var(--ink); }
@@ -318,6 +319,10 @@ details.faq > div p { margin: 0 0 12px; }
 @media (max-width: 960px) {
   .browse, .doc-layout { grid-template-columns: 1fr; }
   .filters, .doc-nav { position: static; }
+  .filters-toggle { cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .filters-toggle::after { content: "▾"; color: var(--muted); font-size: 0.8em; }
+  .filters.open .filters-toggle::after { content: "▴"; }
+  .filters:not(.open) .facet { display: none; }
   .project-layout { grid-template-columns: 1fr; }
   .project-sidebar { position: static; }
   .project-header { grid-template-columns: 140px minmax(0, 1fr); }
