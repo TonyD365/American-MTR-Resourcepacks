@@ -6,11 +6,18 @@
    "zip": {
     "name": "go-train-pack.zip",
     "path": "packs/go-transit/go-train-pack.zip",
-    "size": 3079699
+    "size": 3150992
    },
    "thumbnail": "packs/go-transit/thumbnail.png",
    "readme": "packs/go-transit/README.md",
    "history": [
+    {
+     "sha": "91fd1d24a2ff431b615f768c4741255dfedd801e",
+     "date": "2026-12-09T09:23:56-05:00",
+     "message": "GO Train: lift the whole car so its doors meet the platform, fixing heads through the upper floor",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/91fd1d24a2ff431b615f768c4741255dfedd801e",
+     "author": "TonyD365-Agent"
+    },
     {
      "sha": "e70a06e4d0f68d9a0e1616f1f8a2543c9968aad8",
      "date": "2026-12-09T08:17:08-05:00",
