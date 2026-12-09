@@ -57,13 +57,12 @@ packs/
 ### Metadata
 
 Every `README.md` starts with a metadata block between two `---` lines. The website uses it for the
-pack's version, author, filters and compatibility box. GitHub shows it as a small table at the top of the page.
+pack's author, filters and compatibility box. GitHub shows it as a small table at the top of the page.
 
 ```yaml
 ---
 name: DB ICE 4
 author: "@your-github-name"
-version: 1.0.0
 type: vehicles
 country: Germany
 agency: Deutsche Bahn
@@ -80,7 +79,6 @@ license: CC BY-NC-SA 4.0
 |---|---|---|
 | `name` | yes | The pack's name, shown as its title. |
 | `author` | yes | Who made it: **a GitHub account**, written `"@username"` with the quotes. The website shows its name and picture and links to it. Several authors: `["@one", "@two"]`. A plain name that is not a GitHub account is not accepted. |
-| `version` | yes | The pack's version, e.g. `1.0.0`. Raise it whenever you update the zip: the last number for fixes, the middle one for new features. |
 | `type` | yes | What the pack adds: `vehicles` (trains, trams and other vehicles), `eyecandy` (decorative objects: station furniture, platform equipment, street details), `signs` (station and route signs), `rails` (custom rails and track) or `other`. The website groups packs by it. |
 | `country` | for vehicles | Country the vehicles or objects come from, in English, e.g. `Canada`, `Japan`. Used by the country filter. Leave it out for packs that aren't from one place. |
 | `city` | no | City or region. |
@@ -102,7 +100,7 @@ license: CC BY-NC-SA 4.0
 | `packs/db-ice4/images/thumbnail.png` | The thumbnail is in a subfolder. | `packs/db-ice4/thumbnail.png` |
 | `Thumbnail.PNG`, `cover.png` | Wrong name: the website won't find it. | `thumbnail.png` |
 | `readme.txt` | The page must be Markdown named `README.md`. | `README.md` |
-| README without the `---` block | The pack shows up without author, version or filters. | Start `README.md` with the [metadata block](#metadata). |
+| README without the `---` block | The pack shows up without author or filters. | Start `README.md` with the [metadata block](#metadata). |
 | `author: Tony` | Not a GitHub account. | `author: "@your-github-name"` |
 | Two zips in one folder | The website can only offer one download per pack. | One pack per folder: split them into two folders. |
 
@@ -114,7 +112,6 @@ Copy this into your folder's `README.md` and fill it in:
 ---
 name: <Agency> <Train>
 author: "@<your-github-name>"
-version: 1.0.0
 type: <vehicles, eyecandy, signs, rails or other>
 country: <Country>
 agency: <Agency>

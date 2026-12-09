@@ -1,7 +1,6 @@
 ---
 name: GO Train
 author: "@TonyD365"
-version: 1.1.1
 type: vehicles
 country: Canada
 city: Toronto

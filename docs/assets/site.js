@@ -1,6 +1,6 @@
 // World MTR Resourcepacks website.
 // Every pack is a folder in packs/ of the repository: a .zip, README.md and thumbnail.png (or .jpg/.webp).
-// README.md starts with a metadata block (name, author, version, country, tags...), see CONTRIBUTING.md.
+// README.md starts with a metadata block (name, author, country, tags...), see CONTRIBUTING.md.
 // Everything is read live from GitHub, so a merged pack shows up here without rebuilding the site.
 
 const REPO = { owner: "TonyD365", name: "World-MTR-Resourcepacks" };
@@ -230,7 +230,6 @@ function loadPack(pack) {
       images,
       // authors are GitHub accounts, written "@name"
       author: asList(data.author || data.authors).map((a) => a.replace(/^@/, "")).filter((a) => /^[A-Za-z0-9-]+$/.test(a)),
-      version: data.version || null,
       country: data.country || null,
       city: data.city || null,
       agency: data.agency || null,
@@ -639,7 +638,7 @@ async function renderPackPage(container) {
     packIcon(pack, "pack-icon big"),
     el("div", { class: "project-info" },
       el("div", { class: "project-name" },
-        el("h1", { text: pack.title }), pack.version ? el("span", { class: "version-badge", text: "v" + pack.version }) : null),
+        el("h1", { text: pack.title })),
       el("p", { class: "lead", text: pack.summary }),
       el("div", { class: "project-stats" },
         el("span", { class: "stat" }, icon("file"), formatSize(pack.zip.size)),
@@ -677,7 +676,6 @@ async function renderPackPage(container) {
       detailRow(typeOf(pack).icon, "Type", typeOf(pack).label),
       detailRow("globe", "Where", [pack.city, pack.country].filter(Boolean).join(", ")),
       detailRow("train", "Agency", pack.agency),
-      detailRow("tag", "Version", pack.version),
       detailRow("file", "License", el("a", { class: "detail-value", href: repoUrl("/blob/main/LICENSE"), target: "_blank", rel: "noopener", text: pack.license })),
       detailRow("clock", "Published", pack.published && formatDate(pack.published)),
       detailRow("clock", "Updated", pack.updated && formatDate(pack.updated))));
@@ -792,8 +790,8 @@ async function versionsView(pack) {
   const table = el("table", { class: "versions" },
     el("thead", {}, el("tr", {}, el("th", { text: "Version" }), el("th", { text: "Changes" }), el("th", { text: "Published" }), el("th", { text: "" }))),
     el("tbody", {}, named.map((v, i) => el("tr", {},
-      el("td", {}, el("strong", { text: i === 0 && pack.version ? "v" + pack.version : v.name }), i === 0 ? el("span", { class: "latest", text: "Latest" }) : null,
-        i === 0 && pack.version ? el("div", { class: "muted small", text: v.name }) : null),
+      el("td", {}, el("strong", { text: v.name }), i === 0 ? el("span", { class: "latest", text: "Latest" }) : null,
+        ),
       el("td", { class: "version-changes" }, el("a", { href: v.url, target: "_blank", rel: "noopener", text: commitTitle(v.message) })),
       el("td", { class: "muted nowrap", title: formatDate(v.date), text: timeAgo(v.date) }),
       el("td", {}, el("a", { class: "button icon-button" + (i === 0 ? " primary" : ""), href: rawUrl(pack.zip.path, v.sha), download: pack.zip.name, title: `Download ${v.name}`, "aria-label": `Download ${v.name}` }, icon("download")))))));
