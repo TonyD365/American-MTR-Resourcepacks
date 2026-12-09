@@ -4,7 +4,7 @@ A community collection of **add-on packs from around the world** (vehicles, eye 
 [Minecraft Transit Railway (MTR)](https://modrinth.com/mod/minecraft-transit-railway) mod.
 Every pack is a ready-to-use `.zip` that you drop in your `resourcepacks` folder.
 
-**🌐 Website: [tonyd365.github.io/World-MTR-Resourcepacks](https://tonyd365.github.io/World-MTR-Resourcepacks/)**: browse every pack with pictures and download it in one click.
+**🌐 Website: [worldmtr.pages.dev](https://worldmtr.pages.dev/)**: browse every pack with pictures and download it in one click.
 
 世界各地的 MTR 追加包合集：列车、眼糖、标识等等。每个包都是现成的 zip，下载后放进 `resourcepacks` 文件夹即可使用。
 
@@ -13,22 +13,10 @@ Every pack is a ready-to-use `.zip` that you drop in your `resourcepacks` folder
 >
 > **非官方粉丝作品**，与任何铁路或交通公司无关。所有包免费提供，禁止收费。
 
-## Packs
-
-Each pack has its own folder in [`packs/`](packs), with the zip, a thumbnail, preview pictures and
-a page describing what it adds. The [website](https://tonyd365.github.io/World-MTR-Resourcepacks/) lists every pack automatically,
-with filters by country and type. The table below is a quick index, in alphabetical order.
-
-| Pack | Type | Country | Agency | Contents | Folder |
-|------|------|---------|--------|----------|--------|
-| GO Train | Vehicles | Canada | GO Transit (Toronto) | MP54AC & F59PH locomotives, BiLevel coaches, new & classic cab cars | [packs/go-transit](packs/go-transit) |
-| TTC Subway & Streetcar | Vehicles | Canada | Toronto Transit Commission | Toronto Rocket and T1 subway trains, Flexity Outlook streetcar | [packs/ttc-subway](packs/ttc-subway) |
-| VIA Rail Venture | Vehicles | Canada | VIA Rail Canada | Siemens Venture corridor trainset with the Charger SCV-42 locomotive | [packs/via-rail](packs/via-rail) |
-
 ## How to download and install
 
 1. Install **MTR 4.0.5 or newer**.
-2. Open the pack on the [website](https://tonyd365.github.io/World-MTR-Resourcepacks/) and press **Download**. Or, on GitHub, open the pack's
+2. Open the pack on the [website](https://worldmtr.pages.dev/) and press **Download**. Or, on GitHub, open the pack's
    folder from the table above and click the `.zip` file.
 3. On GitHub, click the **Download raw file** button (⬇) at the top right of the file view.
    Do **not** unzip the file.
@@ -43,7 +31,7 @@ with filters by country and type. The table below is a quick index, in alphabeti
 
 Add-ons from any country are welcome: vehicles of every kind, eye candy such as station furniture
 and street details, signs, rails and more. See [CONTRIBUTING.md](CONTRIBUTING.md), or the
-[contribute page](https://tonyd365.github.io/World-MTR-Resourcepacks/contribute.html) on the website.
+[contribute page](https://worldmtr.pages.dev/contribute) on the website.
 Can't make a pack yourself? Open an issue and request one.
 
 ## Credits
