@@ -5,7 +5,7 @@ Set GITHUB_TOKEN to check that every author is a real GitHub account.
 """
 import json, os, pathlib, re, sys, urllib.error, urllib.request
 
-REQUIRED = ["name", "author", "version", "type", "tags", "minecraft", "mtr"]
+REQUIRED = ["name", "author", "type", "tags", "minecraft", "mtr"]
 TYPES = {"vehicles", "eyecandy", "signs", "rails", "other"}
 LISTS = {"author", "tags", "minecraft"}
 errors = []
@@ -77,8 +77,8 @@ for folder in sorted(p for p in pathlib.Path("packs").iterdir() if p.is_dir()):
     for key in LISTS:
         if isinstance(data.get(key), str):
             data[key] = [data[key]]
-    if data.get("version") and not re.fullmatch(r"\d+\.\d+\.\d+", data["version"]):
-        errors.append(f"{where}/README.md: version must look like 1.0.0, not '{data['version']}'")
+    if "version" in data:
+        errors.append(f"{where}/README.md: remove 'version'; the site names each upload of the zip by its date")
     if data.get("type") and data["type"] not in TYPES:
         errors.append(f"{where}/README.md: type must be one of {', '.join(sorted(TYPES))}, not '{data['type']}'")
     if data.get("type") == "vehicles":
