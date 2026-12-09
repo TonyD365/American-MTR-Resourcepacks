@@ -59,22 +59,55 @@ and end with **SCV-42 Locomotive (Rear)**.
   The middle of each window is about 1.45 m above the floor, at a standing MTR rider's eye level.
   On the real car the windows are lower, at a seated passenger's eyes.
 - **Interior,** after photos of the real cars:
-  - Grey leather seats with black backs, dark headrests with the yellow VIA mark, tray tables and grab handles.
+  - Grey leather seats with black backs, winged headrests with the yellow VIA mark, tray tables, grab handles,
+    arm rest pads and power outlets; footrests in business class.
+  - Tables between the two rows that face each other in the middle of the car (oak in business class).
   - Seats face the middle of the car, the way VIA arranges them. Economy is 2+2, business is 2+1.
-  - White walls and ceiling with long light strips, roller blinds, open luggage racks with a glass edge.
+  - White walls with window reveals and pillar trims, roller blinds, open luggage racks with a glass edge on
+    brackets, reading lights and air nozzles under the racks.
+  - Perforated ceiling with long light strips, speakers, and lit EXIT / SORTIE signs over the end doors.
   - Speckled grey carpet, and a ceiling screen at each end showing the next station.
   - A vestibule with the washroom, the galley (business) or bins (economy), and big luggage racks at the other end.
   - The business car has oak end walls.
-- **Doors:** one sliding door on each side at the door end, with a destination display in its window.
+- **Doors:** one sliding door on each side at the door end, with a destination display in its window,
+  grab rails either side and a door lamp above it.
   - You can get off on angled platforms too.
 - **Driving cabs:** in the locomotive and in the cab car, after photos of the SCV-42 cab.
   - Light grey wraparound console with the screens, the controller and brake handle, and a radio handset.
   - The emergency exit hatch above, and the left and right door lamps, which light while the doors on that side are open.
   - You can stand in both cabs. The locomotive is boarded through its crew doors.
+- **Between cars:** each car end has full-size ribbed rubber bellows, so the connection is closed from outside,
+  and a grey lined passage inside.
+- **Outside details:** roof air conditioning units with fans, antennas and gutters; under-floor equipment
+  boxes, tanks and pipes; hoses at the couplers.
 - **Walkable:** you can walk through the whole set, from the cab car's cab to the business car next to the
   locomotive.
 
 ![Inside: economy, business, vestibule and both driving cabs](preview-inside.png)
+![Table bays, the bellows between cars and the passage through them](preview-detail.png)
+
+## The Canadian
+
+The long-distance train from Toronto to Vancouver: stainless steel Budd cars with fluted sides and the blue and
+gold stripe, behind an **F40PH-2** locomotive in blue, silver and yellow.
+
+- **Coach:** 2+2 seats, like the Venture's economy car.
+- **Sleeper:** a corridor with ten cabins on one side. Each has an open door, a lower berth and a folded upper berth.
+- **Baggage car:** crates and trolleys stacked along the walls.
+- **Diner:** booths with a table between each pair of facing seats.
+- **Skyline dome:** the glass dome on the roof. Five steps beside the aisle lead up to the dome floor, with seats
+  facing forward under the glass. The dome is taller than the real car.
+- **Park car:** the tail of the train, with a rounded tail lounge, a curved sofa, a big end window and the lit
+  "THE CANADIAN" sign.
+- **F40PH-2:** a cab you can stand in, boarded through the crew doors, like the SCV-42.
+- The cars are the real Budd size: 3.05 m wide, 4.11 m high, floor 1.22 m above the rail. They share the Venture's
+  doors and gangways, so you can walk through the whole train. Only the dome is taller than the real car.
+
+![The Canadian](preview-canadian-side.png)
+![Sleeper, baggage car, vestibule](preview-sleeper.png)
+![Skyline dome: outside, upstairs, the steps](preview-dome.png)
+![Park car tail](preview-park.png)
+![Sleeper corridor, park car tail, F40PH-2, diner](preview-canadian.png)
 
 ## Sounds
 
