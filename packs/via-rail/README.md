@@ -1,5 +1,5 @@
 ---
-name: VIA Rail Venture
+name: VIA Rail
 author: "@TonyD365"
 type: vehicles
 country: Canada
@@ -12,7 +12,7 @@ mtr: 4.0.5
 license: CC BY-NC-SA 4.0
 ---
 
-# VIA Rail Venture
+# VIA Rail
 
 VIA Rail Canada's new corridor train (Québec City – Windsor): the **Siemens Venture** trainset with its
 **Charger SCV-42** locomotive, in the grey, black and yellow livery.
@@ -92,7 +92,9 @@ The long-distance train from Toronto to Vancouver: stainless steel Budd cars wit
 gold stripe, behind an **F40PH-2** locomotive in blue, silver and yellow.
 
 - **Coach:** 2+2 seats, like the Venture's economy car.
-- **Sleeper:** a corridor with ten cabins on one side. Each has an open door, a lower berth and a folded upper berth.
+- **Sleeper:** a corridor with a brass handrail and eleven cabins on one side. Each cabin has an open door with a number
+  plate, a made-up lower berth (sheet, pillow, red blanket), the upper berth folded up under the ceiling, a window
+  with curtains, a washbasin with a mirror, a toilet and a reading lamp.
 - **Baggage car:** crates and trolleys stacked along the walls.
 - **Diner:** booths with a table between each pair of facing seats.
 - **Skyline dome:** the glass dome on the roof. Five steps beside the aisle lead up to the dome floor, with seats
