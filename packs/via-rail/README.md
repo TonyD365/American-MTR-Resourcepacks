@@ -97,14 +97,16 @@ gold stripe, behind an **F40PH-2** locomotive in blue, silver and yellow.
 - **Diner:** booths with a table between each pair of facing seats.
 - **Skyline dome:** the glass dome on the roof. Five steps beside the aisle lead up to the dome floor, with seats
   facing forward under the glass. The dome is taller than the real car.
-- **Park car:** the tail of the train, with a closed end, a big window and the lit "THE CANADIAN" sign.
+- **Park car:** the tail of the train, with a rounded tail lounge, a curved sofa, a big end window and the lit
+  "THE CANADIAN" sign.
 - **F40PH-2:** a cab you can stand in, boarded through the crew doors, like the SCV-42.
-- The cars share the Venture's body size, doors and gangways, so you can walk through the whole train.
-  The real Budd cars are a little lower and narrower.
+- The cars are the real Budd size: 3.05 m wide, 4.11 m high, floor 1.22 m above the rail. They share the Venture's
+  doors and gangways, so you can walk through the whole train. Only the dome is taller than the real car.
 
 ![The Canadian](preview-canadian-side.png)
 ![Sleeper, baggage car, vestibule](preview-sleeper.png)
 ![Skyline dome: outside, upstairs, the steps](preview-dome.png)
+![Park car tail](preview-park.png)
 ![Sleeper corridor, park car tail, F40PH-2, diner](preview-canadian.png)
 
 ## Sounds
