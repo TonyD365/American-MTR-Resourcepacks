@@ -1,7 +1,9 @@
 // World MTR Resourcepacks website.
 // Every pack is a folder in packs/ of the repository: a .zip, README.md and thumbnail.png (or .jpg/.webp).
 // README.md starts with a metadata block (name, author, country, tags...), see CONTRIBUTING.md.
-// Everything is read live from GitHub, so a merged pack shows up here without rebuilding the site.
+// The pack list and each zip's history come from packs.json, which a GitHub Action rewrites when packs change
+// (so visitors make no GitHub API calls); READMEs and zips are read from raw.githubusercontent.com.
+// With ?ref=branch the site falls back to the GitHub API to preview that branch.
 
 const REPO = { owner: "TonyD365", name: "World-MTR-Resourcepacks" };
 const SITE_NAME = "World MTR Resourcepacks";
@@ -117,8 +119,19 @@ async function githubJson(url) {
   return response.json();
 }
 
-/** All packs: [{id, folder, zip: {name, path, size}, thumbnail, readme}], from one GitHub API call. */
-function listPacks() {
+/** All packs: [{id, folder, zip: {name, path, size}, thumbnail, readme}], from packs.json or one GitHub API call. */
+/** packs.json, written by .github/scripts/make_index.py; null when previewing another branch or if it is missing. */
+let indexPromise = null;
+function packsIndex() {
+  if (REF !== "main") return Promise.resolve(null);
+  if (!indexPromise) indexPromise = fetch(new URL("packs.json", document.baseURI), { cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  return indexPromise;
+}
+
+async function listPacks() {
+  const index = await packsIndex();
+  if (index) return index.packs.map(({ history, ...pack }) => pack);
   return cached("tree", async () => {
     const tree = (await githubJson(`${API}/git/trees/${encodeURIComponent(REF)}?recursive=1`)).tree || [];
     const folders = new Map();
@@ -138,7 +151,10 @@ function listPacks() {
 }
 
 /** Commits that touched a path, newest first, without merge commits. */
-function commitsFor(path) {
+async function commitsFor(path) {
+  const index = await packsIndex();
+  const indexed = index?.packs.find((p) => p.zip.path === path);
+  if (indexed) return indexed.history;
   return cached(`history:${path}`, async () => {
     const commits = await githubJson(
       `${API}/commits?sha=${encodeURIComponent(REF)}&path=${encodeURIComponent(path)}&per_page=100`);

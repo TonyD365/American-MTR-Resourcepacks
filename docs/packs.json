@@ -1,0 +1,232 @@
+{
+ "packs": [
+  {
+   "id": "go-transit",
+   "folder": "packs/go-transit",
+   "zip": {
+    "name": "go-train-pack.zip",
+    "path": "packs/go-transit/go-train-pack.zip",
+    "size": 3079699
+   },
+   "thumbnail": "packs/go-transit/thumbnail.png",
+   "readme": "packs/go-transit/README.md",
+   "history": [
+    {
+     "sha": "e70a06e4d0f68d9a0e1616f1f8a2543c9968aad8",
+     "date": "2026-12-09T08:17:08-05:00",
+     "message": "GO Train: door floor level with the platform, so riders can get on and off",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/e70a06e4d0f68d9a0e1616f1f8a2543c9968aad8",
+     "author": "TonyD365-Agent"
+    },
+    {
+     "sha": "648e5510bb28698782e491da43c9e31c5128bad3",
+     "date": "2026-12-08T23:12:03-05:00",
+     "message": "GO Train 1.1.1: clear the mezzanine landing between the two flights of stairs",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/648e5510bb28698782e491da43c9e31c5128bad3",
+     "author": "TonyD365-Agent"
+    },
+    {
+     "sha": "2778ce2c2d025d2f05a27ab261122416aa87fbc2",
+     "date": "2026-12-08T22:38:47-05:00",
+     "message": "GO Train 1.1.0: windows at the real car's heights, floors lowered under them",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/2778ce2c2d025d2f05a27ab261122416aa87fbc2",
+     "author": "TonyD365-Agent"
+    },
+    {
+     "sha": "3339f86565fca0ebcd80f756221571841b314cb6",
+     "date": "2026-12-08T12:13:51-05:00",
+     "message": "GO: shorten the passenger door exit zone to 0.68 m past the car side\n\nMTR puts on board anyone standing in an open door's exit zone, so the 1.3 m funnel pulled in riders\nwaiting near the platform edge. The funnel keeps its widening shape but now reaches 0.68 m past the\ncar side; leaving at 45 degrees still works from every door.",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/3339f86565fca0ebcd80f756221571841b314cb6",
+     "author": "TonyD365-Agent"
+    },
+    {
+     "sha": "ea59337ff86d96f23eb4c0a88f4b0beb86ef2732",
+     "date": "2026-12-08T12:10:16-05:00",
+     "message": "GO: let riders get off at diagonal platforms\n\nEach door's exit zone was a strip as wide as the door, reaching only 0.27 m past the car side. On a\n45 degree track, walking out along the world grid drifts sideways as fast as it moves out, so riders\nslid past the door edge and were pushed back inside; and where they did get out, they landed so close\nto the car that a diagonal platform's stepped edge could leave them over the gap.\n\nThe exit zone is now a funnel that widens away from each passenger door and reaches about 1.3 m past\nthe car side, and the door floor is as wide as the vestibule. Locomotive crew doors get a longer,\nwidening exit zone too. The walk test now also leaves every passenger door at 45 degrees.",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/ea59337ff86d96f23eb4c0a88f4b0beb86ef2732",
+     "author": "TonyD365-Agent"
+    },
+    {
+     "sha": "eb8b3005d00f0f9812c5f55c6961a0aaa084db11",
+     "date": "2026-12-08T11:55:23-05:00",
+     "message": "GO: raise the passenger windows to a standing rider's eye height\n\nThe BiLevel windows were at their real heights, which suit a seated passenger. MTR riders always\nstand, so the windows looked too low. Each window keeps its real size and spacing; its middle now\nsits about 1.45 m above its floor (upper deck up 0.22 m, lower deck up 0.51 m, mezzanine end\nwindows up 0.18 m). The lower colour band and the door bands rise with the lower windows, and the\nGO logo moves up into the white belt. Inside, the emergency exit strips and window cards follow.",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/eb8b3005d00f0f9812c5f55c6961a0aaa084db11",
+     "author": "TonyD365-Agent"
+    },
+    {
+     "sha": "7ff8d3afda1efba72592d01413a0d5abf6c794fa",
+     "date": "2026-12-08T11:16:06-05:00",
+     "message": "GO: clear the mezzanine stair landings and fix the cab seat backs\n\nThe first seat pair on the stair side of each mezzanine stood right where the stairs from the\nvestibule come up; it is gone, leaving a clear landing. The engineer's and conductor's seat backs\nin all cabs leaned forward over the cushion; they now lean back. The sun visors hang down towards\nthe driver instead of tipping up.",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/7ff8d3afda1efba72592d01413a0d5abf6c794fa",
+     "author": "TonyD365-Agent"
+    },
+    {
+     "sha": "6ebba3a9f071fa92d5a5dc5c68c10c948b207a4a",
+     "date": "2026-12-08T10:42:39-05:00",
+     "message": "GO: let the classic flat-end cab car run in the middle of a train\n\nBoth ends of the classic cab car (front and rear) now have a gangway, so it can be placed between\nother cars as an ordinary coach and riders can walk through to the next car. At the end of a train\nthere is no car beside it, so no gangway is drawn there.",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/6ebba3a9f071fa92d5a5dc5c68c10c948b207a4a",
+     "author": "TonyD365-Agent"
+    },
+    {
+     "sha": "b30c59d97f9eee3502a618ed00233cf61ad3cee1",
+     "date": "2026-12-08T10:22:37-05:00",
+     "message": "GO: rebuild all four driving cabs in detail\n\nMP54AC, cab car 374, F59PH and the classic corner cab are rebuilt from photos of MotivePower, BiLevel\nand EMD cabs. They have desks with sloped dashes, backlit air gauge pods and speed displays, throttle\nquadrants, reversers and brake valves, display screens, switch panels, radios, handsets, overhead lamp\npanels, sun visors, wiper motors and high-back seats. The F59PH gets an AAR control stand. The classic\ncorner cab door gets a window.",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/b30c59d97f9eee3502a618ed00233cf61ad3cee1",
+     "author": "TonyD365-Agent"
+    },
+    {
+     "sha": "7617271b7124574af64ea6869da550f86c3c89c4",
+     "date": "2026-12-08T10:05:28-05:00",
+     "message": "GO: real-size cars, MP54AC rebuilt from photos, detailed cabs with door indicators\n\nEvery car is built to the real width and height: BiLevel coach and cab car 3.0 m wide and 4.85 m\nfrom the rail, MP54AC 3.24 m wide with its lower cab and taller hood, F59PH widened to 3.12 m.\nCoach windows, doors and colour bands measured from a perspective-corrected photo; cab car face and\nMP54AC side and front measured from photos. New driving cabs with a control stand, gauges, overhead\npanel and left/right door indicator lamps that light while that side's doors are open.",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/7617271b7124574af64ea6869da550f86c3c89c4",
+     "author": "TonyD365-Agent"
+    },
+    {
+     "sha": "7887570e5806ddfb3cdfd58c6103bde3cabc71be",
+     "date": "2026-12-08T09:32:16-05:00",
+     "message": "GO: redo the MP54AC and cab car windscreens from photos\n\nMP54AC: two wide middle panes and two outer panes wrapping the nose corners,\nthick black frames, wipers hung from the top, smaller number boards and a dark\nheadlight box, lower headlights outboard of the red markers, and the cab desk\nno longer pokes through the nose.\nCab car: one tall windscreen in a black surround, car numbers behind the top\nof the glass, silver wiper cover and wipers parked leaning inwards.",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/7887570e5806ddfb3cdfd58c6103bde3cabc71be",
+     "author": "TonyD365-Agent"
+    },
+    {
+     "sha": "cd6a86523d22fe932f3d877960445c557e9b374f",
+     "date": "2026-12-07T14:30:04-05:00",
+     "message": "Give each pack its own folder with previews and a page",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/cd6a86523d22fe932f3d877960445c557e9b374f",
+     "author": "TonyD365-Agent"
+    }
+   ]
+  },
+  {
+   "id": "ttc-subway",
+   "folder": "packs/ttc-subway",
+   "zip": {
+    "name": "ttc-subway-pack.zip",
+    "path": "packs/ttc-subway/ttc-subway-pack.zip",
+    "size": 1380758
+   },
+   "thumbnail": "packs/ttc-subway/thumbnail.png",
+   "readme": "packs/ttc-subway/README.md",
+   "history": [
+    {
+     "sha": "b5051e9e9dbb4ab91ef44cfd56f40aa9f224e2a0",
+     "date": "2026-12-08T10:27:25-05:00",
+     "message": "TTC: rebuild the Toronto Rocket, T1 and Flexity driving cabs\n\nThe Toronto Rocket cab follows photos of the real cab: a black wraparound console with a tilted\ninstrument panel and touchscreen. The T1 and Flexity cabs are refined from the earlier versions.\nUpdates the zip and the previews.",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/b5051e9e9dbb4ab91ef44cfd56f40aa9f224e2a0",
+     "author": "TonyD365-Agent"
+    },
+    {
+     "sha": "87f27f2629542e03c54e7828f462b22bd33eaa40",
+     "date": "2026-12-08T10:06:05-05:00",
+     "message": "TTC: interiors redone from photos of the Toronto Rocket, T1 and Flexity",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/87f27f2629542e03c54e7828f462b22bd33eaa40",
+     "author": "TonyD365-Agent"
+    },
+    {
+     "sha": "628f35d1c7f25a81edce568715132c4c8636ceb4",
+     "date": "2026-12-08T09:40:35-05:00",
+     "message": "TTC: remove the \"Exit this side\" strips from the Toronto Rocket ceiling signs",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/628f35d1c7f25a81edce568715132c4c8636ceb4",
+     "author": "TonyD365-Agent"
+    },
+    {
+     "sha": "5d41808ccba0043e4e7b68349fc7ff4f51a1dd55",
+     "date": "2026-12-07T14:39:52-05:00",
+     "message": "TTC pack: add the T1 subway train and the Flexity Outlook streetcar",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/5d41808ccba0043e4e7b68349fc7ff4f51a1dd55",
+     "author": "TonyD365-Agent"
+    },
+    {
+     "sha": "cd6a86523d22fe932f3d877960445c557e9b374f",
+     "date": "2026-12-07T14:30:04-05:00",
+     "message": "Give each pack its own folder with previews and a page",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/cd6a86523d22fe932f3d877960445c557e9b374f",
+     "author": "TonyD365-Agent"
+    }
+   ]
+  },
+  {
+   "id": "via-rail",
+   "folder": "packs/via-rail",
+   "zip": {
+    "name": "via-rail-pack.zip",
+    "path": "packs/via-rail/via-rail-pack.zip",
+    "size": 3074030
+   },
+   "thumbnail": "packs/via-rail/thumbnail.png",
+   "readme": "packs/via-rail/README.md",
+   "history": [
+    {
+     "sha": "9853169124910beaffb8e1792b93a59f9929b339",
+     "date": "2026-12-09T08:45:46-05:00",
+     "message": "The Canadian sleeper: a window for every cabin, upper berth folded under the ceiling",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/9853169124910beaffb8e1792b93a59f9929b339",
+     "author": "TonyD365-Agent"
+    },
+    {
+     "sha": "1671ec4666ab480778acc6cec769f3050bd36f24",
+     "date": "2026-12-09T08:44:20-05:00",
+     "message": "The Canadian: more detailed sleeper cabins",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/1671ec4666ab480778acc6cec769f3050bd36f24",
+     "author": "TonyD365-Agent"
+    },
+    {
+     "sha": "077713ad96d98939a2863b9a5042e774179832b6",
+     "date": "2026-12-09T08:41:26-05:00",
+     "message": "VIA Rail: pack name without Venture",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/077713ad96d98939a2863b9a5042e774179832b6",
+     "author": "TonyD365-Agent"
+    },
+    {
+     "sha": "9b20d5ea6a78a4f8a15acc666d59b96049e37cf4",
+     "date": "2026-12-09T08:37:18-05:00",
+     "message": "The Canadian: real Budd car size, rounded Park car tail",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/9b20d5ea6a78a4f8a15acc666d59b96049e37cf4",
+     "author": "TonyD365-Agent"
+    },
+    {
+     "sha": "a57b26ddba9cd4542669b199f8bf9297a8f56931",
+     "date": "2026-12-09T08:20:55-05:00",
+     "message": "The Canadian: walk-in Skyline dome with stairs and seats",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/a57b26ddba9cd4542669b199f8bf9297a8f56931",
+     "author": "TonyD365-Agent"
+    },
+    {
+     "sha": "3ad5aeb69454dc1db8e872f728beeb44df08a8b9",
+     "date": "2026-12-09T08:18:03-05:00",
+     "message": "VIA Rail: closed bellows between cars, more detailed Venture cars, The Canadian",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/3ad5aeb69454dc1db8e872f728beeb44df08a8b9",
+     "author": "TonyD365-Agent"
+    },
+    {
+     "sha": "337e0f09eae25006129ce2f15fa7895f48559acd",
+     "date": "2026-12-08T14:08:26-05:00",
+     "message": "VIA: door warning on B7, longer beeps, shorter gaps",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/337e0f09eae25006129ce2f15fa7895f48559acd",
+     "author": "TonyD365-Agent"
+    },
+    {
+     "sha": "bb9512872769f853486ebad76df5bdaa12c6c8ec",
+     "date": "2026-12-08T14:07:27-05:00",
+     "message": "VIA: door warning is four slow beeps on B6 over 4 seconds",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/bb9512872769f853486ebad76df5bdaa12c6c8ec",
+     "author": "TonyD365-Agent"
+    },
+    {
+     "sha": "6991fc149de856765404a0c86558306654b52faa",
+     "date": "2026-12-08T14:06:48-05:00",
+     "message": "VIA: door warning is four beeps on B5",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/6991fc149de856765404a0c86558306654b52faa",
+     "author": "TonyD365-Agent"
+    },
+    {
+     "sha": "39695c82b3103dc94f90a3ed7f78205c66f157ac",
+     "date": "2026-12-08T13:59:28-05:00",
+     "message": "Add the VIA Rail Venture pack: SCV-42, business, economy and cab cars",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/39695c82b3103dc94f90a3ed7f78205c66f157ac",
+     "author": "TonyD365-Agent"
+    }
+   ]
+  }
+ ]
+}
