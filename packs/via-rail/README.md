@@ -95,7 +95,8 @@ gold stripe, behind an **F40PH-2** locomotive in blue, silver and yellow.
 - **Sleeper:** a corridor with ten cabins on one side. Each has an open door, a lower berth and a folded upper berth.
 - **Baggage car:** crates and trolleys stacked along the walls.
 - **Diner:** booths with a table between each pair of facing seats.
-- **Skyline dome:** the glass dome on the roof, seen from outside. You can't go up to it yet.
+- **Skyline dome:** the glass dome on the roof. Five steps beside the aisle lead up to the dome floor, with seats
+  facing forward under the glass. The dome is taller than the real car.
 - **Park car:** the tail of the train, with a closed end, a big window and the lit "THE CANADIAN" sign.
 - **F40PH-2:** a cab you can stand in, boarded through the crew doors, like the SCV-42.
 - The cars share the Venture's body size, doors and gangways, so you can walk through the whole train.
@@ -103,6 +104,7 @@ gold stripe, behind an **F40PH-2** locomotive in blue, silver and yellow.
 
 ![The Canadian](preview-canadian-side.png)
 ![Sleeper, baggage car, vestibule](preview-sleeper.png)
+![Skyline dome: outside, upstairs, the steps](preview-dome.png)
 ![Sleeper corridor, park car tail, F40PH-2, diner](preview-canadian.png)
 
 ## Sounds
