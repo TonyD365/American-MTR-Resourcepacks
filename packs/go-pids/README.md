@@ -50,21 +50,24 @@ world's trains or the real time. For live arrivals, use the live display below.
 ## Live display
 
 The pack also restyles MTR's own **PIDS (single arrival)** block as a GO display: a deep grey housing with a
-rain hood, and the "Platform | Quai" top bar with the accessibility symbol and GO logo. MTR fills the screen
+rain hood on a grey cabinet, a landscape screen, and the "Platform | Quai" top bar with the accessibility symbol and GO logo. MTR fills the screen
 with your world's next train, the way the real screen shows it:
 
 - minutes to arrival and the platform;
 - route number and destination, e.g. `LW West Harbour` (give the route a number in MTR's route settings);
-- the stops it calls at;
-- "12 Coaches | Voitures" at the bottom.
+- the first four stops it calls at.
 
 Good to know:
 
 - It replaces **every** single-arrival PIDS in the world. MTR's other PIDS keep their look.
-- The block is placed two high; the screen reaches one block to the right of it.
+- The block is placed two high: the cabinet fills the lower block, the screen sits on top at eye level and
+  reaches one block to the right.
+- MTR lists up to ten stops and the coach count below them; the cabinet covers those rows so the screen stays
+  landscape like the real one. Trains with more than four stops show only the first four.
 - MTR draws the train's text itself, in its own pixel font, orange (the coach count in red), in a narrow column
   on the left. A resource pack can't change that.
-- The pack renames two MTR texts: the coach count reads "Coaches | Voitures" and the "Stops at" line is blank.
+- The pack blanks MTR's "Stops at" line so the stops follow the destination, and renames the coach count
+  "Coaches | Voitures" (seen on MTR's other PIDS).
 
 ![Live display with sample arrivals](preview-live.png)
 
