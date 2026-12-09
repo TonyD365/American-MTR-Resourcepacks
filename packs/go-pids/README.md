@@ -49,15 +49,22 @@ world's trains or the real time. For live arrivals, use the live display below.
 
 ## Live display
 
-The pack also restyles MTR's own **Horizontal PIDS 2** block as a GO display: grey housing and hood, a
-"Platform | Quai" top bar with the accessibility symbol and GO logo, and the bilingual service notice at the bottom, laid out like the real screen. MTR still fills the
-middle with your world's real trains: route number and destination, and minutes to arrival.
+The pack also restyles MTR's own **PIDS (single arrival)** block as a GO display: a deep grey housing with a
+rain hood, and the "Platform | Quai" top bar with the accessibility symbol and GO logo. MTR fills the screen
+with your world's next train, the way the real screen shows it:
 
-- It replaces **every** Horizontal PIDS 2 in the world. Horizontal PIDS 1 and 3 and the vertical ones keep
-  MTR's look, so use Horizontal PIDS 2 only where you want GO screens.
-- MTR draws the arrival text itself, in its own orange pixel font, in three rows. A resource pack can't
-  change that text, and the brush only sets messages, hidden rows and platforms.
-- Give a route a number such as `LW` in MTR's route settings to show it before the destination.
+- minutes to arrival and the platform;
+- route number and destination, e.g. `LW West Harbour` (give the route a number in MTR's route settings);
+- the stops it calls at;
+- "12 Coaches | Voitures" at the bottom.
+
+Good to know:
+
+- It replaces **every** single-arrival PIDS in the world. MTR's other PIDS keep their look.
+- The block is placed two high; the screen reaches one block to the right of it.
+- MTR draws the train's text itself, in its own pixel font, orange (the coach count in red), in a narrow column
+  on the left. A resource pack can't change that.
+- The pack renames two MTR texts: the coach count reads "Coaches | Voitures" and the "Stops at" line is blank.
 
 ![Live display with sample arrivals](preview-live.png)
 
