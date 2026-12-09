@@ -1,5 +1,5 @@
 ---
-name: VIA Rail Venture
+name: VIA Rail
 author: "@TonyD365"
 type: vehicles
 country: Canada
@@ -12,7 +12,7 @@ mtr: 4.0.5
 license: CC BY-NC-SA 4.0
 ---
 
-# VIA Rail Venture
+# VIA Rail
 
 VIA Rail Canada's new corridor train (Québec City – Windsor): the **Siemens Venture** trainset with its
 **Charger SCV-42** locomotive, in the grey, black and yellow livery.
