@@ -6,11 +6,18 @@
    "zip": {
     "name": "go-train-pack.zip",
     "path": "packs/go-transit/go-train-pack.zip",
-    "size": 3150992
+    "size": 3323868
    },
    "thumbnail": "packs/go-transit/thumbnail.png",
    "readme": "packs/go-transit/README.md",
    "history": [
+    {
+     "sha": "3ecbbe52ee74e234138a3eb30cc811ec162e03ce",
+     "date": "2026-12-10T12:06:00-05:00",
+     "message": "GO Train: idling engine, brake air, compressor and coach ventilation sounds; GO logo centred in the white belt",
+     "url": "https://github.com/TonyD365/World-MTR-Resourcepacks/commit/3ecbbe52ee74e234138a3eb30cc811ec162e03ce",
+     "author": "TonyD365-Agent"
+    },
     {
      "sha": "91fd1d24a2ff431b615f768c4741255dfedd801e",
      "date": "2026-12-09T09:23:56-05:00",
